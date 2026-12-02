@@ -187,6 +187,24 @@
 }
 
 /*
+ * Date and time inputs fill their column like text inputs. iOS Safari sizes them by their native look and
+ * ignores `width: 100%`, so they overflow narrow grid columns; dropping the native look there (detected with
+ * `-webkit-touch-callout`) fixes that and keeps the system picker. Desktop browsers keep their calendar button.
+ */
+@utility lg-date {
+  &:is(input):is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']) {
+    min-width: 0;
+    @supports (-webkit-touch-callout: none) {
+      appearance: none;
+      &::-webkit-date-and-time-value {
+        min-height: 1.5em;
+        text-align: start;
+      }
+    }
+  }
+}
+
+/*
  * Selected state for Windows High Contrast / forced colors, where backgrounds are replaced by the system palette:
  * use the system highlight colours so the selected tab, page or option stays visible.
  */

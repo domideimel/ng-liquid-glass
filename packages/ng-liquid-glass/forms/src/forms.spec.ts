@@ -133,6 +133,25 @@ describe('lg-form-field', () => {
     expect(Math.round(single.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     expect(getComputedStyle(screen.getByRole('listbox', { name: 'Many' })).appearance).not.toBe('none');
   });
+
+  it('fits date and time inputs into narrow grid columns', async () => {
+    await render(
+      // 22rem: a 440 px phone sheet, where iOS Safari pushed the second field past the edge.
+      `<div class="grid grid-cols-2 gap-4" style="width: 22rem">
+         <lg-form-field><label lgLabel>Start</label><input lgInput type="date" /></lg-form-field>
+         <lg-form-field><label lgLabel>At</label><input lgInput type="datetime-local" value="2026-01-01T10:00" /></lg-form-field>
+       </div>`,
+      { imports: [LgFormField, LgLabel, LgInput] },
+    );
+    const start = screen.getByLabelText('Start');
+    const at = screen.getByLabelText('At');
+    expect(getComputedStyle(start).minWidth).toBe('0px');
+    expect(Math.round(start.getBoundingClientRect().width)).toBe(Math.round(at.getBoundingClientRect().width));
+    expect(start.getBoundingClientRect().right).toBeLessThanOrEqual(at.getBoundingClientRect().left);
+    expect(at.parentElement?.parentElement?.scrollWidth).toBeLessThanOrEqual(352);
+    // Desktop browsers keep their native look (and calendar button); only iOS Safari drops it.
+    expect(getComputedStyle(start).appearance).not.toBe('none');
+  });
 });
 
 @Component({
