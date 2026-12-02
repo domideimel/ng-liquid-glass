@@ -1,10 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { LgFormField, LgHint, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 
 @Component({
   selector: 'docs-custom-error-demo',
-  imports: [FormField, LgFormField, LgHint, LgInput, LgLabel],
+  imports: [FormField, LgSignalField, LgFormField, LgHint, LgInput, LgLabel],
   template: `
     <lg-form-field class="max-w-md" [error]="error()">
       <label lgLabel>Hex colour</label>

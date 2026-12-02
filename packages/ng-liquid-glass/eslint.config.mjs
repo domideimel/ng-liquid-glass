@@ -45,6 +45,26 @@ export default [
     },
   },
   {
+    // @angular/forms is an optional peer and adds ~15 kB gzipped to every chunk that imports it: only the
+    // forms/signals adapter may load it at runtime. Types are fine, they don't reach the bundle.
+    files: ['**/*.ts'],
+    ignores: ['forms/signals/**', '**/*.spec.ts', 'test/**'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^@angular/forms(/.*)?$',
+              allowTypeImports: true,
+              message: 'Import @angular/forms only in forms/signals, so apps without Signal Forms don’t load it.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.html'],
     // Override or add rules here
     rules: {},

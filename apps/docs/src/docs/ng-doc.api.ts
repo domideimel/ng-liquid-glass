@@ -6,7 +6,11 @@ const Api: NgDocApi = {
     {
       name: '@domideimel/ng-liquid-glass',
       route: 'ng-liquid-glass',
-      include: ['packages/ng-liquid-glass/src/index.ts', 'packages/ng-liquid-glass/*/src/index.ts'],
+      include: [
+        'packages/ng-liquid-glass/src/index.ts',
+        'packages/ng-liquid-glass/*/src/index.ts',
+        'packages/ng-liquid-glass/*/*/src/index.ts',
+      ],
     },
   ],
 };

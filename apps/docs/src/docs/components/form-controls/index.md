@@ -1,4 +1,4 @@
-Native inputs styled and connected to `lg-form-field`. All of them bind to Signal Forms with `[formField]`; see the [Forms guide](guides/forms).
+Native inputs styled and connected to `lg-form-field`. All of them bind to Signal Forms with `[formField]` plus `LgSignalField` from `@domideimel/ng-liquid-glass/forms/signals`; see the [Forms guide](guides/forms).
 
 {{ NgDocActions.demo("TextFieldsDemo") }}
 

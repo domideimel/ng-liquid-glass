@@ -33,6 +33,6 @@ pnpm add https://github.com/domideimel/ng-liquid-glass/releases/download/v0.2.1/
 import { LgButton } from '@domideimel/ng-liquid-glass/button';
 ```
 
-Peer dependencies: `@angular/core` ^22.2, `tailwindcss` ^4.1, and `@angular/forms` ^22.2 for `forms` and `combobox`.
+Peer dependencies: `@angular/core` ^22.2, `tailwindcss` ^4.1, and, optionally, `@angular/forms` ^22.2 for Signal Forms (the `forms/signals` entry point; `forms` itself doesn't need it).
 
 Full documentation with live demos: https://domideimel.github.io/ng-liquid-glass/

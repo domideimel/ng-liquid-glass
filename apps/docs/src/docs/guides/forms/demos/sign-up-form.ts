@@ -3,11 +3,12 @@ import { email, form, FormField, minLength, required, submit } from '@angular/fo
 import { LgButton } from '@domideimel/ng-liquid-glass/button';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgCheckbox, LgChoice, LgFormField, LgHint, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 import { LgToaster } from '@domideimel/ng-liquid-glass/toast';
 
 @Component({
   selector: 'docs-sign-up-form',
-  imports: [FormField, LgButton, LgCheckbox, LgChoice, LgCombobox, LgFormField, LgHint, LgInput, LgLabel],
+  imports: [FormField, LgSignalField, LgButton, LgCheckbox, LgChoice, LgCombobox, LgFormField, LgHint, LgInput, LgLabel],
   template: `
     <form class="flex max-w-md flex-col gap-5" novalidate (submit)="onSubmit($event)">
       <lg-form-field>

@@ -1,11 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { LgFormField, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 import { LgOutput } from '@domideimel/ng-liquid-glass/output';
 
 @Component({
   selector: 'docs-output-demo',
-  imports: [FormField, LgFormField, LgInput, LgLabel, LgOutput],
+  imports: [FormField, LgSignalField, LgFormField, LgInput, LgLabel, LgOutput],
   template: `
     <div class="flex max-w-xl flex-col gap-4">
       <lg-form-field>
