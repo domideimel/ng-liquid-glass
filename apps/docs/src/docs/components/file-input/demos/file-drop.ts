@@ -3,10 +3,11 @@ import { form, FormField } from '@angular/forms/signals';
 import { LgCard } from '@domideimel/ng-liquid-glass/card';
 import { LgFileDrop, LgFileInput } from '@domideimel/ng-liquid-glass/file-input';
 import { LgFormField, LgHint, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 
 @Component({
   selector: 'docs-file-drop-demo',
-  imports: [FormField, LgCard, LgFileDrop, LgFileInput, LgFormField, LgHint, LgInput, LgLabel],
+  imports: [FormField, LgSignalField, LgCard, LgFileDrop, LgFileInput, LgFormField, LgHint, LgInput, LgLabel],
   template: `
     <section
       lgCard

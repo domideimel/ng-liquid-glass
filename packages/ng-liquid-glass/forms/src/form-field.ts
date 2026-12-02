@@ -15,7 +15,8 @@ export const LG_FORM_FIELD = new InjectionToken<LgFormField>('LG_FORM_FIELD');
 /**
  * Lays out a label, an optional hint, a control and its errors, and wires them together with
  * `for`, `aria-describedby` and `aria-invalid`. Error messages from Signal Forms validators
- * (`required(path, { message })`) are rendered automatically; add `<lg-error>` for custom content.
+ * (`required(path, { message })`) are rendered automatically when the native control also has
+ * `LgSignalField` (from `@domideimel/ng-liquid-glass/forms/signals`); add `<lg-error>` for custom content.
  * For errors that don't come from validators (a parse error, a failed lookup), set `error`: the message
  * shows at once, in place of the validator messages, and the control is marked invalid.
  *

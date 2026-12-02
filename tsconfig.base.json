@@ -25,6 +25,7 @@
       "@domideimel/ng-liquid-glass/dialog": ["./packages/ng-liquid-glass/dialog/src/index.ts"],
       "@domideimel/ng-liquid-glass/file-input": ["./packages/ng-liquid-glass/file-input/src/index.ts"],
       "@domideimel/ng-liquid-glass/forms": ["./packages/ng-liquid-glass/forms/src/index.ts"],
+      "@domideimel/ng-liquid-glass/forms/signals": ["./packages/ng-liquid-glass/forms/signals/src/index.ts"],
       "@domideimel/ng-liquid-glass/kbd": ["./packages/ng-liquid-glass/kbd/src/index.ts"],
       "@domideimel/ng-liquid-glass/layout": ["./packages/ng-liquid-glass/layout/src/index.ts"],
       "@domideimel/ng-liquid-glass/link": ["./packages/ng-liquid-glass/link/src/index.ts"],
