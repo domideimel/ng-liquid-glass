@@ -4,7 +4,7 @@ An accessible Angular component library (`@domideimel/ng-liquid-glass`) targetin
 
 ## Stack
 
-Nx 24.1 (beta) · Angular 22.3 (standalone, zoneless, signals, Signal Forms, OnPush by default) · Tailwind CSS 4 · NgDoc 22 · Vitest 5 in real Chromium · Playwright · pnpm 12 · Node 24.
+Nx 24.1 · Angular 22.3 (standalone, zoneless, signals, Signal Forms, OnPush by default) · Tailwind CSS 4 · NgDoc 22 · Vitest 5 in real Chromium · Playwright · pnpm 12 · Node 24.
 
 ## Skills
 

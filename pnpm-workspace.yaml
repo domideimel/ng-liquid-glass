@@ -1,6 +1,6 @@
 # Settings only: this is a single-package Nx workspace (projects are resolved via tsconfig paths).
 overrides:
-  # Nx 24.0.6 and 24.1.0-beta.2 import '@angular-devkit/architect/node/index.js', which the "exports" map of
+  # Nx 24.0.6 through 24.1.0 import '@angular-devkit/architect/node/index.js', which the "exports" map of
   # architect >= 0.2203 rejects. The rest of the Angular toolchain is on 22.3. Remove once Nx stops importing it.
   '@angular-devkit/architect': 0.2202.8
   # Security fixes for transitive dev dependencies whose parents haven't updated yet: minimatch via @ng-doc/builder,
