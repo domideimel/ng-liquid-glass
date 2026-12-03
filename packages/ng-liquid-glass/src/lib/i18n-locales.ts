@@ -38,6 +38,16 @@ export const LG_I18N_DE: LgI18n = {
   undo: 'Rückgängig',
   rangeMinimum: 'Minimum',
   rangeMaximum: 'Maximum',
+  chooseDate: 'Datum auswählen',
+  previousMonth: 'Vorheriger Monat',
+  nextMonth: 'Nächster Monat',
+  previousYear: 'Vorheriges Jahr',
+  nextYear: 'Nächstes Jahr',
+  dayPlaceholder: 'TT',
+  monthPlaceholder: 'MM',
+  yearPlaceholder: 'JJJJ',
+  dateFormat: (pattern) => `Format: ${pattern}`,
+  invalidDate: (pattern) => `Geben Sie ein Datum als ${pattern} ein.`,
 };
 
 export const LG_I18N_FR: LgI18n = {
@@ -73,6 +83,16 @@ export const LG_I18N_FR: LgI18n = {
   undo: 'Annuler',
   rangeMinimum: 'Minimum',
   rangeMaximum: 'Maximum',
+  chooseDate: 'Choisir une date',
+  previousMonth: 'Mois précédent',
+  nextMonth: 'Mois suivant',
+  previousYear: 'Année précédente',
+  nextYear: 'Année suivante',
+  dayPlaceholder: 'jj',
+  monthPlaceholder: 'mm',
+  yearPlaceholder: 'aaaa',
+  dateFormat: (pattern) => `Format : ${pattern}`,
+  invalidDate: (pattern) => `Saisissez une date au format ${pattern}.`,
 };
 
 export const LG_I18N_ES: LgI18n = {
@@ -108,4 +128,14 @@ export const LG_I18N_ES: LgI18n = {
   undo: 'Deshacer',
   rangeMinimum: 'Mínimo',
   rangeMaximum: 'Máximo',
+  chooseDate: 'Elegir fecha',
+  previousMonth: 'Mes anterior',
+  nextMonth: 'Mes siguiente',
+  previousYear: 'Año anterior',
+  nextYear: 'Año siguiente',
+  dayPlaceholder: 'dd',
+  monthPlaceholder: 'mm',
+  yearPlaceholder: 'aaaa',
+  dateFormat: (pattern) => `Formato: ${pattern}`,
+  invalidDate: (pattern) => `Introduzca una fecha como ${pattern}.`,
 };

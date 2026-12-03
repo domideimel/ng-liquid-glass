@@ -11,6 +11,8 @@ import { LgBreadcrumbs } from '@domideimel/ng-liquid-glass/breadcrumbs';
 import { LgButton } from '@domideimel/ng-liquid-glass/button';
 import { LgCard, LgCardActions, LgCardHeader } from '@domideimel/ng-liquid-glass/card';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
+import { LgCalendar } from '@domideimel/ng-liquid-glass/calendar';
+import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
 import { LgDialog, LgDialogClose, LgDialogTitle } from '@domideimel/ng-liquid-glass/dialog';
 import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
 import * as forms from '@domideimel/ng-liquid-glass/forms';
@@ -133,6 +135,8 @@ Component({
     LgDisclosure,
     LgDisclosurePanel,
     LgRangeSlider,
+    LgCalendar,
+    LgDatePicker,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -211,6 +215,9 @@ Component({
         <lg-number-field min="1" max="10" [value]="4" />
         <lg-listbox label="Days" multiple [options]="languages" [value]="['German']" />
         <lg-range-slider label="Price" [value]="[20, 80]" />
+        <label for="arrival">Arrival</label>
+        <lg-date-picker id="arrival" value="2033-11-22" />
+        <lg-calendar value="2033-11-22" />
         <button type="button" [lgDisclosure]="more">More</button>
         <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
       </div>

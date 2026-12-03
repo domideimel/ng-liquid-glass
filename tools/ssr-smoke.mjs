@@ -82,6 +82,12 @@ const expected = [
   ['listbox', /role="listbox"[^>]*aria-multiselectable="true"|aria-multiselectable="true"[^>]*role="listbox"/],
   ['range slider thumbs', /aria-label="Minimum"[\s\S]*aria-label="Maximum"/],
   ['disclosure', /aria-expanded="false"[^>]*aria-controls="lg-disclosure|aria-controls="lg-disclosure[^"]*"[^>]*aria-expanded="false"/],
+  ['date picker value', /value="11\/22\/2033"/],
+  ['calendar grid', /role="grid"/],
+  [
+    'selected calendar day',
+    /aria-selected="true"[^>]*aria-label="Tuesday, November 22, 2033"|aria-label="Tuesday, November 22, 2033"[^>]*aria-selected="true"/,
+  ],
   ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);
