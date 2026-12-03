@@ -1,5 +1,16 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Component, inject, Injectable, InjectionToken, PLATFORM_ID, signal, type Provider } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  Injectable,
+  InjectionToken,
+  input,
+  PLATFORM_ID,
+  signal,
+  type Provider,
+} from '@angular/core';
 import { LG_I18N, lgUniqueId } from '@domideimel/ng-liquid-glass';
 
 export type LgThemeMode = 'light' | 'dark' | 'system';
@@ -93,15 +104,21 @@ export class LgTheme {
  * Lets users pick light, dark or system colours: a segmented control of native radio buttons, bound
  * to `LgTheme`.
  *
+ * Add `fill` to stretch it to its container with equal-width options; it then drops the icons when
+ * narrower than 20rem. `stackBelow` (a CSS length) stacks the options in one column below that width.
+ *
  * @example
  * <lg-theme-switcher />
+ * <lg-theme-switcher fill stackBelow="12rem" />
  */
 @Component({
   selector: 'lg-theme-switcher',
-  host: { class: 'inline-block' },
+  host: { '[class]': "fill() ? 'block w-full @container' : 'inline-block'" },
   template: `
     <fieldset
-      class="m-0 inline-flex min-w-0 flex-wrap gap-1 rounded-lg-surface border-0 bg-lg-surface-muted p-1 forced-colors:border forced-colors:border-[CanvasText]"
+      class="m-0 min-w-0 flex-wrap gap-1 rounded-lg-surface border-0 bg-lg-surface-muted p-1 forced-colors:border forced-colors:border-[CanvasText]"
+      [class]="layoutClass()"
+      [style.--lg-segmented-stack]="fill() ? stackBelow() : null"
     >
       <legend class="sr-only">{{ i18n.theme }}</legend>
       @for (option of options; track option.mode) {
@@ -116,6 +133,7 @@ export class LgTheme {
             (change)="theme.set(option.mode)"
           />
           <svg
+            [class]="fill() ? 'shrink-0 @max-xs:hidden' : 'shrink-0'"
             aria-hidden="true"
             viewBox="0 0 24 24"
             width="18"
@@ -134,7 +152,18 @@ export class LgTheme {
   `,
 })
 export class LgThemeSwitcher {
+  /** Fill the container's width with equal-width options, and drop the icons when narrower than 20rem. */
+  readonly fill = input(false, { transform: booleanAttribute });
+  /** With `fill`: below this width (a CSS length such as `12rem`), the options stack in one column. */
+  readonly stackBelow = input<string>();
+
   protected readonly theme = inject(LgTheme);
+  // The same layout as `fieldset[lgSegmented]` (see its comments); kept here so this entry point stays standalone.
+  protected readonly layoutClass = computed(() =>
+    this.fill()
+      ? 'box-border flex w-full [&>label]:grow [&>label]:basis-[calc((var(--lg-segmented-stack,0px)_-_100%)_*_999)] [&>label]:text-center'
+      : 'inline-flex',
+  );
   protected readonly i18n = inject(LG_I18N);
   protected readonly name = lgUniqueId('lg-theme');
   protected readonly options = [
