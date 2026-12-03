@@ -47,6 +47,10 @@ Nice to have:
 - [x] Theming: document token overrides and support an accent colour besides the neutral primary (`--lg-accent*`, `variant="accent"`).
 - [x] i18n: ship ready-made `provideLgI18n` texts for a few languages and document them (`LG_I18N_DE`, `_FR`, `_ES`).
 
+- [ ] `lgSegmented` and `lg-theme-switcher`: a full-width option with equal segments (and a way to wrap
+      into even rows / drop icons when narrow). dominikdeimel-app works around it with arbitrary variants on
+      the theme switcher (`features/settings/settings.html`) and its own `appSegmentedFill` directive.
+
 ## Missing components
 
 All shipped, each as its own entry point with specs, a docs page and e2e coverage:
