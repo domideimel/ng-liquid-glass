@@ -18,6 +18,7 @@ export const DEMO_PAGES = [
   'components/layout',
   'components/link',
   'components/list',
+  'components/listbox',
   'components/menu',
   'components/navigation',
   'components/number-field',

@@ -56,6 +56,8 @@ export const LG_FORM_FIELD = new InjectionToken<LgFormField>('LG_FORM_FIELD');
   `,
 })
 export class LgFormField {
+  /** Rendered as the `id` of `label[lgLabel]`, for controls that need `aria-labelledby` (e.g. a listbox). */
+  readonly labelId = lgUniqueId('lg-label');
   readonly hintId = lgUniqueId('lg-hint');
   readonly errorId = lgUniqueId('lg-error');
   /** The registered control. Set by the control directive. */
@@ -79,7 +81,7 @@ export class LgFormField {
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- enhances the native <label> element
   selector: 'label[lgLabel]',
-  host: { class: 'font-medium text-lg-fg', '[attr.for]': 'field.control()?.id' },
+  host: { class: 'font-medium text-lg-fg', '[attr.for]': 'field.control()?.id', '[id]': 'field.labelId' },
   template: `<ng-content />
     @if (field.control()?.isRequired()) {
       <span aria-hidden="true" class="text-lg-danger"> *</span>

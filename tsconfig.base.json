@@ -52,7 +52,8 @@
       "@domideimel/ng-liquid-glass/tooltip": ["./packages/ng-liquid-glass/tooltip/src/index.ts"],
       "@domideimel/ng-liquid-glass/tree": ["./packages/ng-liquid-glass/tree/src/index.ts"],
       "@ng-doc/generated": ["./ng-doc/docs/index.ts"],
-      "@ng-doc/generated/*": ["./ng-doc/docs/*"]
+      "@ng-doc/generated/*": ["./ng-doc/docs/*"],
+      "@domideimel/ng-liquid-glass/listbox": ["./packages/ng-liquid-glass/listbox/src/index.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,

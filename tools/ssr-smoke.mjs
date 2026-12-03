@@ -79,6 +79,8 @@ const expected = [
   ['list', /<ul[^>]*role="list"/],
   ['inline undo', />Undo</],
   ['number field', /role="spinbutton"[^>]*aria-valuenow="4"|aria-valuenow="4"[^>]*role="spinbutton"/],
+  ['listbox', /role="listbox"[^>]*aria-multiselectable="true"|aria-multiselectable="true"[^>]*role="listbox"/],
+  ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);
 if (missing.length > 0) {

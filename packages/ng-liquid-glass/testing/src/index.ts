@@ -5,6 +5,7 @@ export {
   LgComboboxHarness,
   LgDialogHarness,
   LgFormFieldHarness,
+  LgListboxHarness,
   LgMenuHarness,
   LgMenuItemHarness,
   LgNumberFieldHarness,
