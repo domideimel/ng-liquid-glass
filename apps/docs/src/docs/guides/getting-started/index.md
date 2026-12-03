@@ -76,6 +76,7 @@ export class App {}
 | `…/card`                      | `LgCard`                                                                                                                            |
 | `…/carousel`                  | `LgCarousel`, `LgSlide`                                                                                                             |
 | `…/combobox`                  | `LgCombobox` (typeahead)                                                                                                            |
+| `…/data-grid`                 | `LgDataGrid`, `LgDataGridRow`                                                                                                       |
 | `…/date-picker`               | `LgDatePicker`                                                                                                                      |
 | `…/date-range-picker`         | `LgDateRangePicker`, `LgRangeCalendar`, `LgDateRange`                                                                               |
 | `…/dialog`                    | `LgDialog` (also drawers and sheets), `LgDialogTitle`, `LgDialogClose`                                                              |

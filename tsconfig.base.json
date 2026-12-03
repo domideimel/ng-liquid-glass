@@ -24,6 +24,7 @@
       "@domideimel/ng-liquid-glass/carousel": ["./packages/ng-liquid-glass/carousel/src/index.ts"],
       "@domideimel/ng-liquid-glass/combobox": ["./packages/ng-liquid-glass/combobox/src/index.ts"],
       "@domideimel/ng-liquid-glass/copy-button": ["./packages/ng-liquid-glass/copy-button/src/index.ts"],
+      "@domideimel/ng-liquid-glass/data-grid": ["./packages/ng-liquid-glass/data-grid/src/index.ts"],
       "@domideimel/ng-liquid-glass/date-picker": ["./packages/ng-liquid-glass/date-picker/src/index.ts"],
       "@domideimel/ng-liquid-glass/date-range-picker": ["./packages/ng-liquid-glass/date-range-picker/src/index.ts"],
       "@domideimel/ng-liquid-glass/dialog": ["./packages/ng-liquid-glass/dialog/src/index.ts"],

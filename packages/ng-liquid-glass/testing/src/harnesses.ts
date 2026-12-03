@@ -704,6 +704,36 @@ export class LgCarouselHarness extends ComponentHarness {
   }
 }
 
+/** `table[lgDataGrid]`. */
+export class LgDataGridHarness extends ComponentHarness {
+  static hostSelector = 'table[data-lg-data-grid]';
+
+  /** The texts of the body rows' cells, row by row. */
+  async getRows(): Promise<string[][]> {
+    const rows = await this.locatorForAll('tbody tr')();
+    return Promise.all(
+      rows.map(async (row) => {
+        const index = await row.getProperty<number>('sectionRowIndex');
+        const cells = await this.locatorForAll(`tbody tr:nth-child(${String(index + 1)}) > td`)();
+        return Promise.all(cells.map((cell) => cell.text()));
+      }),
+    );
+  }
+
+  /** The texts of the selected rows' first cells. */
+  async getSelected(): Promise<string[]> {
+    const cells = await this.locatorForAll('tr[aria-selected="true"] > :first-child')();
+    return Promise.all(cells.map((cell) => cell.text()));
+  }
+
+  /** Clicks the first cell of the body row at `index` (0-based): with row selection, selects it. */
+  async clickRow(index: number): Promise<void> {
+    const cell = await this.locatorForOptional(`tbody tr:nth-child(${String(index + 1)}) > :first-child`)();
+    if (!cell) throw new Error(`The grid has no row ${String(index)}`);
+    await cell.click();
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';

@@ -2,6 +2,7 @@ import { TestKey } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LgDataGrid, LgDataGridRow } from '@domideimel/ng-liquid-glass/data-grid';
 import { LgCarousel, LgSlide } from '@domideimel/ng-liquid-glass/carousel';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
 import { type LgDateRange, LgDateRangePicker } from '@domideimel/ng-liquid-glass/date-range-picker';
@@ -16,6 +17,7 @@ import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
 import {
   LgCarouselHarness,
+  LgDataGridHarness,
   LgDatePickerHarness,
   LgDateRangePickerHarness,
   LgDisclosureHarness,
@@ -32,6 +34,8 @@ import {
 @Component({
   imports: [
     LgCarousel,
+    LgDataGrid,
+    LgDataGridRow,
     LgDatePicker,
     LgDateRangePicker,
     LgDisclosure,
@@ -60,6 +64,18 @@ import {
     <lg-range-slider label="Price" [(value)]="price" />
     <label for="arrival">Arrival</label>
     <lg-date-picker id="arrival" [(value)]="arrival" />
+    <table lgDataGrid aria-label="People" rowSelection="multiple" [(selection)]="people">
+      <tbody>
+        <tr lgDataGridRow value="ada">
+          <td>Ada</td>
+          <td>Math</td>
+        </tr>
+        <tr lgDataGridRow value="grace">
+          <td>Grace</td>
+          <td>Navy</td>
+        </tr>
+      </tbody>
+    </table>
     <lg-carousel label="Slides" autoplay="60000"
       ><div lgSlide>One</div>
       <div lgSlide>Two</div></lg-carousel
@@ -89,6 +105,7 @@ class Host {
   readonly chosenDays = signal<string | readonly string[] | null>(['Tue']);
   readonly price = signal<LgRange>([20, 80]);
   readonly arrival = signal<string | null>('2033-11-22');
+  readonly people = signal<readonly unknown[]>([]);
   readonly split = signal(50);
   readonly stay = signal<LgDateRange | null>(['2033-11-20', '2033-11-24']);
 }
@@ -213,6 +230,19 @@ describe('testing harnesses (selection and disclosure)', () => {
     expect(await carousel.isRotating()).toBe(true);
     await carousel.toggleRotation();
     expect(await carousel.isRotating()).toBe(false);
+  });
+
+  it('data grid: rows, selection by click', async () => {
+    const { host, loader } = await setup();
+    const grid = await loader.getHarness(LgDataGridHarness);
+    expect(await grid.getRows()).toEqual([
+      ['Ada', 'Math'],
+      ['Grace', 'Navy'],
+    ]);
+    await grid.clickRow(1);
+    expect(host.people()).toEqual(['grace']);
+    expect(await grid.getSelected()).toEqual(['Grace']);
+    await expect(grid.clickRow(5)).rejects.toThrow('no row');
   });
 
   it('tag input: add and remove tags', async () => {
