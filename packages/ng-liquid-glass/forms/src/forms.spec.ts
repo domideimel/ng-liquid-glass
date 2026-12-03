@@ -241,7 +241,7 @@ describe('choice controls', () => {
       imports: [LgSlider],
     });
     const slider = screen.getByRole('slider', { name: 'Volume' });
-    const box = (slider.parentElement as HTMLElement).getBoundingClientRect();
+    const box = slider.parentElement!.getBoundingClientRect();
     const rect = slider.getBoundingClientRect();
     // Browsers give range inputs a default margin, which would push a 100 % wide slider out of its container.
     expect(rect.left).toBeGreaterThanOrEqual(box.left);
