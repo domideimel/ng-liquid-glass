@@ -1,0 +1,22 @@
+name: Check the Playwright image
+description: >-
+  Fails fast when the job's mcr.microsoft.com/playwright container doesn't ship the browser build that the
+  installed Playwright version expects (e.g. after Dependabot bumps Playwright but not the image tag).
+inputs:
+  browser:
+    description: chromium, firefox or webkit
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        expected=$(pnpm exec playwright install --dry-run "$BROWSER" | awk '/Install location:/ { print $3; exit }')
+        if [ -z "$expected" ] || [ ! -d "$expected" ]; then
+          version=$(pnpm exec playwright --version | awk '{ print $2 }')
+          echo "::error::The Playwright image has no $BROWSER build for Playwright $version (expected ${expected:-a browser directory}). Set the mcr.microsoft.com/playwright image in .github/workflows/ci.yml to v$version-noble (tag and digest)."
+          exit 1
+        fi
+        echo "Using $expected from the Playwright image."
