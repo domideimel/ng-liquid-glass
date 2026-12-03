@@ -42,11 +42,11 @@ Nice to have:
 - [x] Forced colors (Windows High Contrast): only the switch handles it. Audit every component and add an e2e run with `forcedColors: 'active'`.
 - [x] `prefers-contrast: more`: stronger borders and glass opacity.
 - [x] SSR smoke test: `tools/ssr-smoke.mjs` renders every component of the built package with `@angular/platform-server` in CI and checks the markup and hydration annotations.
-- [ ] Client-side hydration in a real browser: [#83](https://github.com/domideimel/ng-liquid-glass/issues/83).
+- [x] Client-side hydration in a real browser: [#83](https://github.com/domideimel/ng-liquid-glass/issues/83).
 - [x] Component test harnesses for consumers: `@domideimel/ng-liquid-glass/testing` (one entry point, 12 harnesses, CDK style).
 - [x] Theming: document token overrides and support an accent colour besides the neutral primary (`--lg-accent*`, `variant="accent"`).
 - [x] i18n: ship ready-made `provideLgI18n` texts for a few languages and document them (`LG_I18N_DE`, `_FR`, `_ES`).
-- [ ] `lgSegmented` and `lg-theme-switcher`: full-width option with equal segments: [#82](https://github.com/domideimel/ng-liquid-glass/issues/82).
+- [x] `lgSegmented` and `lg-theme-switcher`: full-width option with equal segments: [#82](https://github.com/domideimel/ng-liquid-glass/issues/82).
 
 ## Missing components
 
