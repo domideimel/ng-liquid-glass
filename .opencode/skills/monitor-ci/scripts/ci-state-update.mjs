@@ -85,7 +85,13 @@ function postAction() {
   // MCP-triggered or auto-applied: track by cipeUrl
   const cipeUrlActions = ['fix-auto-applying', 'apply-mcp', 'env-rerun'];
   // Local push: track by commitSha
-  const commitShaActions = ['apply-local-push', 'reject-fix-push', 'local-fix-push', 'auto-fix-push', 'empty-commit-push'];
+  const commitShaActions = [
+    'apply-local-push',
+    'reject-fix-push',
+    'local-fix-push',
+    'auto-fix-push',
+    'empty-commit-push',
+  ];
 
   const trackByCipeUrl = cipeUrlActions.includes(action);
   const trackByCommitSha = commitShaActions.includes(action);
@@ -137,8 +143,8 @@ function cycleCheck() {
     message: limitReached
       ? `Cycle limit reached (${cycleCount}/${maxCycles}). Stopping.`
       : approachingLimit
-        ? `Approaching cycle limit (${cycleCount}/${maxCycles})`
-        : null,
+      ? `Approaching cycle limit (${cycleCount}/${maxCycles})`
+      : null,
   });
 }
 
