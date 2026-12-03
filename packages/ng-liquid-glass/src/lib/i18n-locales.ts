@@ -52,6 +52,13 @@ export const LG_I18N_DE: LgI18n = {
   endDate: 'Enddatum',
   chooseDates: 'Zeitraum auswählen',
   endBeforeStart: 'Das Enddatum liegt vor dem Startdatum.',
+  carousel: 'Karussell',
+  slide: 'Folie',
+  slideOf: (position, total) => `${String(position)} von ${String(total)}`,
+  previousSlide: 'Vorherige Folie',
+  nextSlide: 'Nächste Folie',
+  startRotation: 'Diashow starten',
+  stopRotation: 'Diashow anhalten',
 };
 
 export const LG_I18N_FR: LgI18n = {
@@ -101,6 +108,13 @@ export const LG_I18N_FR: LgI18n = {
   endDate: 'Date de fin',
   chooseDates: 'Choisir les dates',
   endBeforeStart: 'La date de fin est antérieure à la date de début.',
+  carousel: 'carrousel',
+  slide: 'diapositive',
+  slideOf: (position, total) => `${String(position)} sur ${String(total)}`,
+  previousSlide: 'Diapositive précédente',
+  nextSlide: 'Diapositive suivante',
+  startRotation: 'Démarrer le diaporama',
+  stopRotation: 'Arrêter le diaporama',
 };
 
 export const LG_I18N_ES: LgI18n = {
@@ -150,4 +164,11 @@ export const LG_I18N_ES: LgI18n = {
   endDate: 'Fecha de fin',
   chooseDates: 'Elegir fechas',
   endBeforeStart: 'La fecha de fin es anterior a la fecha de inicio.',
+  carousel: 'carrusel',
+  slide: 'diapositiva',
+  slideOf: (position, total) => `${String(position)} de ${String(total)}`,
+  previousSlide: 'Diapositiva anterior',
+  nextSlide: 'Diapositiva siguiente',
+  startRotation: 'Iniciar presentación',
+  stopRotation: 'Detener presentación',
 };

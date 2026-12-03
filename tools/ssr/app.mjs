@@ -10,6 +10,7 @@ import { LgBadge } from '@domideimel/ng-liquid-glass/badge';
 import { LgBreadcrumbs } from '@domideimel/ng-liquid-glass/breadcrumbs';
 import { LgButton } from '@domideimel/ng-liquid-glass/button';
 import { LgCard, LgCardActions, LgCardHeader } from '@domideimel/ng-liquid-glass/card';
+import { LgCarousel, LgSlide } from '@domideimel/ng-liquid-glass/carousel';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgCalendar } from '@domideimel/ng-liquid-glass/calendar';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
@@ -141,6 +142,8 @@ Component({
     LgDatePicker,
     LgDateRangePicker,
     LgSplitter,
+    LgCarousel,
+    LgSlide,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -222,6 +225,7 @@ Component({
         <label for="arrival">Arrival</label>
         <lg-date-picker id="arrival" value="2033-11-22" />
         <lg-calendar value="2033-11-22" />
+        <lg-carousel label="Offers" autoplay="5000"><div lgSlide>First</div><div lgSlide>Second</div></lg-carousel>
         <lg-splitter label="Files" [position]="30"><nav lgSplitterStart>Files</nav><div lgSplitterEnd>Editor</div></lg-splitter>
         <lg-date-range-picker label="Stay" [value]="['2033-11-20', '2033-11-24']" />
         <button type="button" [lgDisclosure]="more">More</button>

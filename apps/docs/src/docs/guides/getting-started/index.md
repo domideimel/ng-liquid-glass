@@ -74,6 +74,7 @@ export class App {}
 | `…/button`                    | `LgButton`                                                                                                                          |
 | `…/calendar`                  | `LgCalendar`, `LgIsoDate` and date helpers (`lgParseDate`, `lgFormatDate` …)                                                        |
 | `…/card`                      | `LgCard`                                                                                                                            |
+| `…/carousel`                  | `LgCarousel`, `LgSlide`                                                                                                             |
 | `…/combobox`                  | `LgCombobox` (typeahead)                                                                                                            |
 | `…/date-picker`               | `LgDatePicker`                                                                                                                      |
 | `…/date-range-picker`         | `LgDateRangePicker`, `LgRangeCalendar`, `LgDateRange`                                                                               |

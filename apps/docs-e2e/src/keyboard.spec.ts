@@ -261,6 +261,20 @@ test('splitter: arrow keys, Home/End and Enter move the separator', async ({ pag
   await expect(separator).toHaveAttribute('aria-valuenow', '70');
 });
 
+test('carousel: buttons move between slides; no rotation with reduced motion until started', async ({ page }) => {
+  await page.goto('components/carousel');
+  const products = page.getByRole('region', { name: 'New arrivals' });
+  await products.getByRole('button', { name: 'Next slide' }).press('Enter');
+  await expect(products.getByRole('group', { name: '2 of 3' })).toContainText('Lounge chair');
+  await products.getByRole('button', { name: '3 of 3' }).press('Enter');
+  await expect(products.getByRole('group', { name: '3 of 3' })).toContainText('Side table');
+
+  // This suite emulates prefers-reduced-motion: the slide show waits to be started.
+  const news = page.getByRole('region', { name: 'Announcements' });
+  await news.getByRole('button', { name: 'Start slide show' }).press('Enter');
+  await expect(news.getByRole('button', { name: 'Stop slide show' })).toBeVisible();
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

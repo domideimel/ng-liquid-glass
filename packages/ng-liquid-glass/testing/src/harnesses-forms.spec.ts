@@ -2,6 +2,7 @@ import { TestKey } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LgCarousel, LgSlide } from '@domideimel/ng-liquid-glass/carousel';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
 import { type LgDateRange, LgDateRangePicker } from '@domideimel/ng-liquid-glass/date-range-picker';
 import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
@@ -14,6 +15,7 @@ import { LgSplitter } from '@domideimel/ng-liquid-glass/splitter';
 import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
 import {
+  LgCarouselHarness,
   LgDatePickerHarness,
   LgDateRangePickerHarness,
   LgDisclosureHarness,
@@ -29,6 +31,7 @@ import {
 
 @Component({
   imports: [
+    LgCarousel,
     LgDatePicker,
     LgDateRangePicker,
     LgDisclosure,
@@ -39,6 +42,7 @@ import {
     LgPopoverTrigger,
     LgRangeSlider,
     LgSelect,
+    LgSlide,
     LgSplitter,
     LgTagInput,
     LgTree,
@@ -56,6 +60,10 @@ import {
     <lg-range-slider label="Price" [(value)]="price" />
     <label for="arrival">Arrival</label>
     <lg-date-picker id="arrival" [(value)]="arrival" />
+    <lg-carousel label="Slides" autoplay="60000"
+      ><div lgSlide>One</div>
+      <div lgSlide>Two</div></lg-carousel
+    >
     <lg-splitter label="Files" min="20" [(position)]="split"
       ><div lgSplitterStart>A</div>
       <div lgSplitterEnd>B</div></lg-splitter
@@ -188,6 +196,23 @@ describe('testing harnesses (selection and disclosure)', () => {
     expect(host.split()).toBe(55);
     await splitter.press(TestKey.HOME);
     expect(await splitter.getPosition()).toBe(20);
+  });
+
+  it('carousel: read and move slides, toggle rotation', async () => {
+    const { loader } = await setup();
+    const carousel = await loader.getHarness(LgCarouselHarness);
+    expect(await carousel.getIndex()).toBe(0);
+    expect(await carousel.getSlideText()).toBe('One');
+    await carousel.next();
+    expect(await carousel.getSlideText()).toBe('Two');
+    await carousel.previous();
+    expect(await carousel.getIndex()).toBe(0);
+    await carousel.goTo(1);
+    expect(await carousel.getIndex()).toBe(1);
+    await expect(carousel.goTo(5)).rejects.toThrow('no slide');
+    expect(await carousel.isRotating()).toBe(true);
+    await carousel.toggleRotation();
+    expect(await carousel.isRotating()).toBe(false);
   });
 
   it('tag input: add and remove tags', async () => {

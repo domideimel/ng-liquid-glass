@@ -2,6 +2,7 @@ export {
   LgAccordionItemHarness,
   LgAlertHarness,
   LgButtonHarness,
+  LgCarouselHarness,
   LgComboboxHarness,
   LgDatePickerHarness,
   LgDateRangePickerHarness,

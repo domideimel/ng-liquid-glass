@@ -662,6 +662,48 @@ export class LgSplitterHarness extends ComponentHarness {
   }
 }
 
+/** `lg-carousel`. */
+export class LgCarouselHarness extends ComponentHarness {
+  static hostSelector = 'lg-carousel';
+  private readonly pickers = this.locatorForAll('[data-lg-part="picker"]');
+
+  /** The current slide, 0-based. */
+  async getIndex(): Promise<number> {
+    const states = await Promise.all((await this.pickers()).map((picker) => picker.getAttribute('aria-current')));
+    return states.indexOf('true');
+  }
+
+  /** The text of the slide shown. */
+  async getSlideText(): Promise<string> {
+    return (await this.locatorFor('[lgSlide]:not([hidden])')()).text();
+  }
+
+  async next(): Promise<void> {
+    await (await this.locatorFor('[data-lg-part="next"]')()).click();
+  }
+
+  async previous(): Promise<void> {
+    await (await this.locatorFor('[data-lg-part="previous"]')()).click();
+  }
+
+  /** Clicks the button of the slide at `index` (0-based). */
+  async goTo(index: number): Promise<void> {
+    const picker = (await this.pickers())[index];
+    if (!picker) throw new Error(`lg-carousel has no slide ${String(index)}`);
+    await picker.click();
+  }
+
+  /** Whether automatic rotation is switched on (it still pauses while hovered or focused). */
+  async isRotating(): Promise<boolean> {
+    return (await (await this.host()).getAttribute('data-lg-autoplay')) === 'on';
+  }
+
+  /** Stops or starts automatic rotation. */
+  async toggleRotation(): Promise<void> {
+    await (await this.locatorFor('[data-lg-part="rotation"]')()).click();
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';
