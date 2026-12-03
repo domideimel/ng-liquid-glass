@@ -6,7 +6,16 @@ import { expectNoA11yViolations } from '../../test/a11y';
 import { LgCopyButton } from './copy-button';
 
 describe('LgCopyButton', () => {
+  // Each test brings its own navigator.clipboard: whether the browser exposes one (secure contexts only) and
+  // whether another test file's user-event clipboard stub is still attached must not decide the outcome.
+  const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  function stubClipboard(clipboard: Partial<Clipboard> | undefined): void {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, get: () => clipboard });
+  }
+
   afterEach(() => {
+    if (original) Object.defineProperty(navigator, 'clipboard', original);
+    else Reflect.deleteProperty(navigator, 'clipboard');
     vi.restoreAllMocks();
     vi.useRealTimers();
   });
@@ -21,7 +30,8 @@ describe('LgCopyButton', () => {
   }
 
   it('copies the value, confirms with a check mark and announces it', async () => {
-    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+    const writeText = vi.fn<Clipboard['writeText']>().mockResolvedValue();
+    stubClipboard({ writeText });
     const { copied, fixture } = await setup();
     const button = screen.getByRole('button', { name: 'Copy hash' });
     expect(button).toHaveClass('rounded-full');
@@ -39,7 +49,7 @@ describe('LgCopyButton', () => {
   });
 
   it('goes back to the copy icon after a moment, and announces a repeated copy again', async () => {
-    vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+    stubClipboard({ writeText: vi.fn<Clipboard['writeText']>().mockResolvedValue() });
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { fixture } = await setup(`<lg-copy-button value="x" showLabel />`);
     const button = screen.getByRole('button', { name: 'Copy' });
@@ -59,7 +69,7 @@ describe('LgCopyButton', () => {
 
   it('shows and announces a fallback message when copying is refused', async () => {
     const reason = new DOMException('denied', 'NotAllowedError');
-    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(reason);
+    stubClipboard({ writeText: vi.fn<Clipboard['writeText']>().mockRejectedValue(reason) });
     const { failed, copied, fixture } = await setup();
     await userEvent.click(screen.getByRole('button', { name: 'Copy hash' }));
     await fixture.whenStable();
@@ -71,7 +81,7 @@ describe('LgCopyButton', () => {
   });
 
   it('falls back where the Clipboard API is missing, and uses translated texts', async () => {
-    vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue(undefined as unknown as Clipboard);
+    stubClipboard(undefined);
     const failed = vi.fn();
     const { fixture } = await render(`<lg-copy-button value="x" (copyFailed)="failed($event)" />`, {
       imports: [LgCopyButton],
