@@ -133,6 +133,23 @@ describe('LgCalendar', () => {
     expect(screen.getByRole('gridcell', { name: 'Dienstag, 22. November 2033' })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('shows a range: every day in it selected, start and end standing out', async () => {
+    await render(`<lg-calendar value="2033-11-20" [range]="['2033-11-20', '2033-11-23']" />`, { imports: [LgCalendar] });
+    const cell = (name: string) => screen.getByRole('gridcell', { name });
+    expect(cell('Sunday, November 20, 2033')).toHaveClass('bg-lg-primary');
+    expect(cell('Monday, November 21, 2033')).toHaveAttribute('aria-selected', 'true');
+    expect(cell('Monday, November 21, 2033')).toHaveClass('bg-lg-surface-muted');
+    expect(cell('Wednesday, November 23, 2033')).toHaveClass('bg-lg-primary');
+    expect(cell('Thursday, November 24, 2033')).toHaveAttribute('aria-selected', 'false');
+    await expectNoA11yViolations();
+  });
+
+  it('shows a start without an end while a range is being chosen', async () => {
+    await render(`<lg-calendar [range]="['2033-11-20', null]" />`, { imports: [LgCalendar] });
+    expect(screen.getByRole('gridcell', { name: 'Sunday, November 20, 2033' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('gridcell', { name: 'Monday, November 21, 2033' })).toHaveAttribute('aria-selected', 'false');
+  });
+
   it('mirrors left and right in right-to-left layouts', async () => {
     const user = userEvent.setup();
     const model = signal<string | null>('2033-11-22');

@@ -48,6 +48,10 @@ export const LG_I18N_DE: LgI18n = {
   yearPlaceholder: 'JJJJ',
   dateFormat: (pattern) => `Format: ${pattern}`,
   invalidDate: (pattern) => `Geben Sie ein Datum als ${pattern} ein.`,
+  startDate: 'Startdatum',
+  endDate: 'Enddatum',
+  chooseDates: 'Zeitraum auswählen',
+  endBeforeStart: 'Das Enddatum liegt vor dem Startdatum.',
 };
 
 export const LG_I18N_FR: LgI18n = {
@@ -93,6 +97,10 @@ export const LG_I18N_FR: LgI18n = {
   yearPlaceholder: 'aaaa',
   dateFormat: (pattern) => `Format : ${pattern}`,
   invalidDate: (pattern) => `Saisissez une date au format ${pattern}.`,
+  startDate: 'Date de début',
+  endDate: 'Date de fin',
+  chooseDates: 'Choisir les dates',
+  endBeforeStart: 'La date de fin est antérieure à la date de début.',
 };
 
 export const LG_I18N_ES: LgI18n = {
@@ -138,4 +146,8 @@ export const LG_I18N_ES: LgI18n = {
   yearPlaceholder: 'aaaa',
   dateFormat: (pattern) => `Formato: ${pattern}`,
   invalidDate: (pattern) => `Introduzca una fecha como ${pattern}.`,
+  startDate: 'Fecha de inicio',
+  endDate: 'Fecha de fin',
+  chooseDates: 'Elegir fechas',
+  endBeforeStart: 'La fecha de fin es anterior a la fecha de inicio.',
 };

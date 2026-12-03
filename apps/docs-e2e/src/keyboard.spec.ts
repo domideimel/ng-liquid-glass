@@ -229,6 +229,23 @@ test('date picker: type a date, or pick one in the calendar with the keyboard', 
   await expect(field).toHaveValue('01/25/2034');
 });
 
+test('date range picker: pick a start and an end in the calendar', async ({ page }) => {
+  await page.goto('components/date-range-picker');
+  const button = page.getByRole('button', { name: /^Choose dates/ });
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: 'Choose dates' });
+  await expect(dialog.getByRole('gridcell', { name: 'Sunday, November 20, 2033' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  await expect(page.getByText('Value: 2033-11-27 to 2033-11-29')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Start date' })).toHaveValue('11/27/2033');
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

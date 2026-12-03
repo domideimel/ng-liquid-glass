@@ -116,10 +116,11 @@ interface Day {
                   [class]="dayClass(day.date)"
                   [attr.data-date]="day.date"
                   [attr.tabindex]="day.date === active() ? 0 : -1"
-                  [attr.aria-selected]="day.date === value()"
+                  [attr.aria-selected]="isSelected(day.date)"
                   [attr.aria-current]="day.date === today ? 'date' : null"
                   [attr.aria-disabled]="isDisabled(day.date) || null"
                   [attr.aria-label]="day.label"
+                  (focus)="active.set(day.date)"
                   (click)="select(day.date)"
                 >
                   {{ day.day }}
@@ -151,6 +152,11 @@ export class LgCalendar {
   readonly firstDayOfWeek = input<number | null, unknown>(null, {
     transform: (v: unknown) => (v === null || v === undefined || v === '' ? null : numberAttribute(v)),
   });
+  /**
+   * Shows a range instead of `value`: every day from start to end is selected (`aria-selected`), start and end
+   * stand out. The end may be `null` while the user is still choosing it. Used by `lg-range-calendar`.
+   */
+  readonly range = input<readonly [LgIsoDate, LgIsoDate | null] | null>(null);
   /** A date was picked by the user (click, Enter or Space). */
   readonly picked = output<LgIsoDate>();
 
@@ -159,8 +165,8 @@ export class LgCalendar {
   protected readonly navClass =
     'lg-focus-ring inline-flex size-lg-control shrink-0 cursor-pointer items-center justify-center rounded-lg-control border-0 bg-transparent p-0 text-lg-fg hover:bg-lg-surface-muted';
 
-  /** The focusable day: the selected one, else today, kept within the bounds. */
-  protected readonly active = linkedSignal<LgIsoDate>(() => this.clamp(this.value() ?? this.today));
+  /** The focusable day: the selected one (or a range's start), else today, kept within the bounds. */
+  protected readonly active = linkedSignal<LgIsoDate>(() => this.clamp(this.value() ?? this.range()?.[0] ?? this.today));
   /** The first day of the month shown. */
   private readonly view = computed(() => {
     const parts = lgParseIso(this.active());
@@ -208,7 +214,7 @@ export class LgCalendar {
 
   /** Moves focus to the active day (the selected date, or today). */
   focus(): void {
-    this.active.set(this.clamp(this.value() ?? this.today));
+    this.active.set(this.clamp(this.value() ?? this.range()?.[0] ?? this.today));
     this.focusRequested.set(true);
   }
 
@@ -218,8 +224,18 @@ export class LgCalendar {
     return (min !== null && date < min) || (max !== null && date > max) || this.dateFilter()?.(date) === false;
   }
 
+  protected isSelected(date: LgIsoDate): boolean {
+    const range = this.range();
+    if (!range) return date === this.value();
+    const [start, end] = range;
+    return date === start || (end !== null && date >= start && date <= end);
+  }
+
   protected dayClass(date: LgIsoDate): string {
-    if (date === this.value()) return 'bg-lg-primary font-semibold text-lg-on-primary lg-forced-selected';
+    const range = this.range();
+    const edge = range ? date === range[0] || date === range[1] : date === this.value();
+    if (edge) return 'bg-lg-primary font-semibold text-lg-on-primary lg-forced-selected';
+    if (range && this.isSelected(date)) return 'rounded-none bg-lg-surface-muted font-medium lg-forced-selected';
     return date === this.today ? 'font-semibold underline underline-offset-4 hover:bg-lg-surface-muted' : 'hover:bg-lg-surface-muted';
   }
 

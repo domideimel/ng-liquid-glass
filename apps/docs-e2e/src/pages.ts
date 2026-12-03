@@ -12,6 +12,7 @@ export const DEMO_PAGES = [
   'components/combobox',
   'components/copy-button',
   'components/date-picker',
+  'components/date-range-picker',
   'components/dialog',
   'components/disclosure',
   'components/file-input',

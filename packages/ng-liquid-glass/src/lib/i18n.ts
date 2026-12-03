@@ -58,6 +58,12 @@ export interface LgI18n {
   dateFormat: (pattern: string) => string;
   /** Shown when the typed text isn't a date. */
   invalidDate: (pattern: string) => string;
+  /** `lg-date-range-picker` texts: the two fields and the calendar button. */
+  startDate: string;
+  endDate: string;
+  chooseDates: string;
+  /** Shown when the typed end date is before the start date. */
+  endBeforeStart: string;
 }
 
 export const LG_I18N_DEFAULTS: LgI18n = {
@@ -103,6 +109,10 @@ export const LG_I18N_DEFAULTS: LgI18n = {
   yearPlaceholder: 'yyyy',
   dateFormat: (pattern) => `Format: ${pattern}`,
   invalidDate: (pattern) => `Enter a date as ${pattern}.`,
+  startDate: 'Start date',
+  endDate: 'End date',
+  chooseDates: 'Choose dates',
+  endBeforeStart: 'The end date is before the start date.',
 };
 
 export const LG_I18N = new InjectionToken<LgI18n>('LG_I18N', {

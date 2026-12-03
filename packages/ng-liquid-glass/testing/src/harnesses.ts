@@ -596,6 +596,48 @@ export class LgDatePickerHarness extends ComponentHarness {
   }
 }
 
+/** `lg-date-range-picker`. */
+export class LgDateRangePickerHarness extends ComponentHarness {
+  static hostSelector = 'lg-date-range-picker';
+  private readonly inputs = this.locatorForAll('input');
+  private readonly button = this.locatorFor('button[aria-haspopup="dialog"]');
+
+  /** The texts of the start and end fields, as the user sees them. */
+  async getTexts(): Promise<[string, string]> {
+    const [start, end] = await this.inputs();
+    return [(await start?.getProperty<string>('value')) ?? '', (await end?.getProperty<string>('value')) ?? ''];
+  }
+
+  /** Types into both fields and leaves them, as a user would. */
+  async setTexts(start: string, end: string): Promise<void> {
+    const fields = await this.inputs();
+    for (const [index, text] of [start, end].entries()) {
+      const field = fields[index];
+      if (!field) continue;
+      await field.clear();
+      if (text) await field.sendKeys(text);
+      await field.dispatchEvent('change');
+      await field.blur();
+    }
+  }
+
+  async isInvalid(): Promise<boolean> {
+    const states = await Promise.all((await this.inputs()).map((field) => field.getAttribute('aria-invalid')));
+    return states.includes('true');
+  }
+
+  /** Opens the calendar and clicks the start and end days (ISO dates in the month shown). */
+  async pickRange(start: string, end: string): Promise<void> {
+    const button = await this.button();
+    if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+    for (const date of [start, end]) {
+      const day = await this.locatorForOptional(`[data-date="${date}"]`)();
+      if (!day) throw new Error(`lg-date-range-picker shows no day ${date}`);
+      await day.click();
+    }
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';
