@@ -445,6 +445,45 @@ export class LgSelectHarness extends ComponentHarness {
   }
 }
 
+/** `lg-listbox`. */
+export class LgListboxHarness extends ComponentHarness {
+  static hostSelector = 'lg-listbox';
+  private readonly listbox = this.locatorFor('[role="listbox"]');
+
+  async isMultiple(): Promise<boolean> {
+    return (await (await this.listbox()).getAttribute('aria-multiselectable')) === 'true';
+  }
+
+  async isDisabled(): Promise<boolean> {
+    return (await (await this.listbox()).getAttribute('aria-disabled')) === 'true';
+  }
+
+  /** Main texts of the options. */
+  async getOptions(): Promise<string[]> {
+    const labels = await this.locatorForAll('[role="option"] [data-lg-part="label"]')();
+    return Promise.all(labels.map((label) => label.text()));
+  }
+
+  /** Main texts of the selected options. */
+  async getSelected(): Promise<string[]> {
+    const labels = await this.locatorForAll('[role="option"][aria-selected="true"] [data-lg-part="label"]')();
+    return Promise.all(labels.map((label) => label.text()));
+  }
+
+  /** Clicks the first option whose text matches: selects it, or with `multiple` toggles it. */
+  async clickOption(text: string | RegExp): Promise<void> {
+    const options = await this.locatorForAll('[role="option"]')();
+    const labels = await this.locatorForAll('[role="option"] [data-lg-part="label"]')();
+    for (const [index, label] of labels.entries()) {
+      if (await HarnessPredicate.stringMatches(label.text(), text)) {
+        await options[index]?.click();
+        return;
+      }
+    }
+    throw new Error(`lg-listbox has no option matching ${String(text)}`);
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';

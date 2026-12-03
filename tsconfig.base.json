@@ -30,6 +30,7 @@
       "@domideimel/ng-liquid-glass/layout": ["./packages/ng-liquid-glass/layout/src/index.ts"],
       "@domideimel/ng-liquid-glass/link": ["./packages/ng-liquid-glass/link/src/index.ts"],
       "@domideimel/ng-liquid-glass/list": ["./packages/ng-liquid-glass/list/src/index.ts"],
+      "@domideimel/ng-liquid-glass/listbox": ["./packages/ng-liquid-glass/listbox/src/index.ts"],
       "@domideimel/ng-liquid-glass/menu": ["./packages/ng-liquid-glass/menu/src/index.ts"],
       "@domideimel/ng-liquid-glass/navigation": ["./packages/ng-liquid-glass/navigation/src/index.ts"],
       "@domideimel/ng-liquid-glass/number-field": ["./packages/ng-liquid-glass/number-field/src/index.ts"],

@@ -146,6 +146,30 @@ test('tree: arrow keys move, expand and select', async ({ page }) => {
   await expect(item('app')).toBeFocused();
 });
 
+test('listbox: selection follows focus, multiple selection with Space, Shift and Ctrl/⌘+A', async ({ page }) => {
+  await page.goto('components/listbox');
+  const region = page.getByRole('listbox', { name: /Region/ });
+  await region.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(region.getByRole('option', { name: /eu-west/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByText('Selected: eu-west')).toBeVisible();
+
+  const toppings = page.getByRole('listbox', { name: 'Toppings' });
+  const option = (name: string) => toppings.getByRole('option', { name });
+  await toppings.focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Shift+ArrowDown');
+  await expect(page.getByText('Chosen: Mozzarella, Gorgonzola')).toBeVisible();
+  // Parmesan is unavailable: it can be focused but not selected.
+  await page.keyboard.press('Shift+ArrowDown');
+  await expect(option('Parmesan')).toHaveAttribute('aria-disabled', 'true');
+  await expect(option('Parmesan')).toHaveAttribute('aria-selected', 'false');
+  await page.keyboard.press('ControlOrMeta+a');
+  await expect(page.getByText('Chosen: Mozzarella, Gorgonzola, Mushrooms, Peppers, Olives, Basil')).toBeVisible();
+  await page.keyboard.press('ControlOrMeta+a');
+  await expect(page.getByText('No toppings chosen.')).toBeVisible();
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

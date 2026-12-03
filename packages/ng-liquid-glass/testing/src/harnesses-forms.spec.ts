@@ -1,15 +1,16 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LgListbox } from '@domideimel/ng-liquid-glass/listbox';
 import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
 import { LgPopover, LgPopoverTrigger } from '@domideimel/ng-liquid-glass/popover';
 import { LgSelect } from '@domideimel/ng-liquid-glass/select';
 import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
-import { LgNumberFieldHarness, LgPopoverHarness, LgSelectHarness, LgTagInputHarness, LgTreeHarness } from './harnesses';
+import { LgListboxHarness, LgNumberFieldHarness, LgPopoverHarness, LgSelectHarness, LgTagInputHarness, LgTreeHarness } from './harnesses';
 
 @Component({
-  imports: [LgNumberField, LgPopover, LgPopoverTrigger, LgSelect, LgTagInput, LgTree],
+  imports: [LgListbox, LgNumberField, LgPopover, LgPopoverTrigger, LgSelect, LgTagInput, LgTree],
   template: `
     <lg-number-field min="1" max="8" [valueText]="bars" [(value)]="count" />
     <label for="plan">Plan</label>
@@ -19,6 +20,7 @@ import { LgNumberFieldHarness, LgPopoverHarness, LgSelectHarness, LgTagInputHarn
     <button type="button" [lgPopoverTrigger]="info">Info</button>
     <lg-popover #info label="Info">Version 2</lg-popover>
     <lg-tree label="Files" [nodes]="files" [(value)]="file" [(expanded)]="expanded" />
+    <lg-listbox label="Days" multiple [options]="days" [(value)]="chosenDays" />
   `,
 })
 class Host {
@@ -33,6 +35,8 @@ class Host {
   ];
   readonly file = signal<string | null>(null);
   readonly expanded = signal<readonly string[]>([]);
+  readonly days = ['Mon', 'Tue', 'Wed'];
+  readonly chosenDays = signal<string | readonly string[] | null>(['Tue']);
 }
 
 async function setup() {
@@ -54,6 +58,20 @@ describe('testing harnesses (selection and disclosure)', () => {
     expect(await select.getValueText()).toBe('Pro');
     expect(await select.isDisabled()).toBe(false);
     await expect(select.selectOption('Gold')).rejects.toThrow('no option');
+  });
+
+  it('listbox: options, selection and toggling', async () => {
+    const { host, loader } = await setup();
+    const listbox = await loader.getHarness(LgListboxHarness);
+    expect(await listbox.isMultiple()).toBe(true);
+    expect(await listbox.isDisabled()).toBe(false);
+    expect(await listbox.getOptions()).toEqual(['Mon', 'Tue', 'Wed']);
+    expect(await listbox.getSelected()).toEqual(['Tue']);
+    await listbox.clickOption('Wed');
+    expect(host.chosenDays()).toEqual(['Tue', 'Wed']);
+    await listbox.clickOption(/^Tu/);
+    expect(await listbox.getSelected()).toEqual(['Wed']);
+    await expect(listbox.clickOption('Sun')).rejects.toThrow('no option');
   });
 
   it('tag input: add and remove tags', async () => {

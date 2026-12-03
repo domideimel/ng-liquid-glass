@@ -80,6 +80,8 @@ export class App {}
 | `…/kbd`                       | `LgKbd`                                                                                                                             |
 | `…/layout`                    | `LgGrid`, `LgCol`, `LgContainer`, `LgStack`, `LgCluster`                                                                            |
 | `…/link`                      | `LgLink`                                                                                                                            |
+| `…/list`                      | `LgList`, `LgListItem`, `LgListActions`, `LgInlineUndo`                                                                             |
+| `…/listbox`                   | `LgListbox`                                                                                                                         |
 | `…/menu`                      | `LgMenu`, `LgMenuItem`, `LgMenuTrigger`                                                                                             |
 | `…/navigation`                | `LgNav`, `LgNavLink`, `LgNavGroup`                                                                                                  |
 | `…/number-field`              | `LgNumberField`                                                                                                                     |
