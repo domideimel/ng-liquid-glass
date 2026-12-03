@@ -170,6 +170,22 @@ test('listbox: selection follows focus, multiple selection with Space, Shift and
   await expect(page.getByText('No toppings chosen.')).toBeVisible();
 });
 
+test('range slider: thumbs move with the keyboard and stop at each other', async ({ page }) => {
+  await page.goto('components/range-slider');
+  const start = page.getByRole('slider', { name: 'Minimum' });
+  const end = page.getByRole('slider', { name: 'Maximum' });
+  await start.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(start).toHaveAttribute('aria-valuetext', '70 €');
+  await page.keyboard.press('End');
+  // The start thumb stops at the end thumb.
+  await expect(start).toHaveValue('180');
+  await end.focus();
+  await page.keyboard.press('Home');
+  await expect(end).toHaveValue('180');
+  await expect(page.getByText('180 € to 180 €')).toBeVisible();
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

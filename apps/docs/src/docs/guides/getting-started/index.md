@@ -88,6 +88,7 @@ export class App {}
 | `…/pagination`                | `LgPagination`                                                                                                                      |
 | `…/popover`                   | `LgPopover`, `LgPopoverTrigger`                                                                                                     |
 | `…/progress`                  | `LgProgress`, `LgMeter`, `LgSpinner`                                                                                                |
+| `…/range-slider`              | `LgRangeSlider`, `LgRange`                                                                                                          |
 | `…/segmented`                 | `LgSegmented`, `LgSegment`, `LgToggle`                                                                                              |
 | `…/select`                    | `LgSelect`                                                                                                                          |
 | `…/separator`                 | `LgSeparator`                                                                                                                       |

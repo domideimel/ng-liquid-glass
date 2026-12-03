@@ -36,6 +36,8 @@ export const LG_I18N_DE: LgI18n = {
   copied: 'Kopiert',
   copyFailed: 'Kopieren nicht möglich. Markieren Sie den Text und kopieren Sie ihn selbst.',
   undo: 'Rückgängig',
+  rangeMinimum: 'Minimum',
+  rangeMaximum: 'Maximum',
 };
 
 export const LG_I18N_FR: LgI18n = {
@@ -69,6 +71,8 @@ export const LG_I18N_FR: LgI18n = {
   copied: 'Copié',
   copyFailed: 'Copie impossible. Sélectionnez le texte et copiez-le vous-même.',
   undo: 'Annuler',
+  rangeMinimum: 'Minimum',
+  rangeMaximum: 'Maximum',
 };
 
 export const LG_I18N_ES: LgI18n = {
@@ -102,4 +106,6 @@ export const LG_I18N_ES: LgI18n = {
   copied: 'Copiado',
   copyFailed: 'No se pudo copiar. Selecciona el texto y cópialo.',
   undo: 'Deshacer',
+  rangeMinimum: 'Mínimo',
+  rangeMaximum: 'Máximo',
 };

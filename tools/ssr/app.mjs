@@ -39,6 +39,7 @@ import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
 import { LgOutput } from '@domideimel/ng-liquid-glass/output';
 import { LgInlineUndo, LgList, LgListActions, LgListItem } from '@domideimel/ng-liquid-glass/list';
 import { LgListbox } from '@domideimel/ng-liquid-glass/listbox';
+import { LgRangeSlider } from '@domideimel/ng-liquid-glass/range-slider';
 import { LgCopyButton } from '@domideimel/ng-liquid-glass/copy-button';
 
 export class App {
@@ -128,6 +129,7 @@ Component({
     LgInlineUndo,
     LgCopyButton,
     LgListbox,
+    LgRangeSlider,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -205,6 +207,7 @@ Component({
         <lg-tree label="Files" [nodes]="files" [(expanded)]="expanded" />
         <lg-number-field min="1" max="10" [value]="4" />
         <lg-listbox label="Days" multiple [options]="languages" [value]="['German']" />
+        <lg-range-slider label="Price" [value]="[20, 80]" />
       </div>
     </main>
   `,

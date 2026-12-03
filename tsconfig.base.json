@@ -38,6 +38,7 @@
       "@domideimel/ng-liquid-glass/pagination": ["./packages/ng-liquid-glass/pagination/src/index.ts"],
       "@domideimel/ng-liquid-glass/popover": ["./packages/ng-liquid-glass/popover/src/index.ts"],
       "@domideimel/ng-liquid-glass/progress": ["./packages/ng-liquid-glass/progress/src/index.ts"],
+      "@domideimel/ng-liquid-glass/range-slider": ["./packages/ng-liquid-glass/range-slider/src/index.ts"],
       "@domideimel/ng-liquid-glass/segmented": ["./packages/ng-liquid-glass/segmented/src/index.ts"],
       "@domideimel/ng-liquid-glass/select": ["./packages/ng-liquid-glass/select/src/index.ts"],
       "@domideimel/ng-liquid-glass/separator": ["./packages/ng-liquid-glass/separator/src/index.ts"],
