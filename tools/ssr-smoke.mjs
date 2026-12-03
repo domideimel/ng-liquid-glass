@@ -90,6 +90,8 @@ const expected = [
   ],
   ['date range fields', /value="11\/20\/2033"[\s\S]*value="11\/24\/2033"/],
   ['splitter', /role="separator"[^>]*aria-valuenow="30"|aria-valuenow="30"[^>]*role="separator"/],
+  ['carousel', /aria-roledescription="carousel"/],
+  ['carousel slide', /aria-roledescription="slide"[^>]*aria-label="1 of 2"|aria-label="1 of 2"[^>]*aria-roledescription="slide"/],
   ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);

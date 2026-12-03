@@ -64,6 +64,14 @@ export interface LgI18n {
   chooseDates: string;
   /** Shown when the typed end date is before the start date. */
   endBeforeStart: string;
+  /** `lg-carousel` texts: role descriptions, slide names and buttons. */
+  carousel: string;
+  slide: string;
+  slideOf: (position: number, total: number) => string;
+  previousSlide: string;
+  nextSlide: string;
+  startRotation: string;
+  stopRotation: string;
 }
 
 export const LG_I18N_DEFAULTS: LgI18n = {
@@ -113,6 +121,13 @@ export const LG_I18N_DEFAULTS: LgI18n = {
   endDate: 'End date',
   chooseDates: 'Choose dates',
   endBeforeStart: 'The end date is before the start date.',
+  carousel: 'carousel',
+  slide: 'slide',
+  slideOf: (position, total) => `${String(position)} of ${String(total)}`,
+  previousSlide: 'Previous slide',
+  nextSlide: 'Next slide',
+  startRotation: 'Start slide show',
+  stopRotation: 'Stop slide show',
 };
 
 export const LG_I18N = new InjectionToken<LgI18n>('LG_I18N', {

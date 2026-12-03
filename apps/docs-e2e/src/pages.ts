@@ -9,6 +9,7 @@ export const DEMO_PAGES = [
   'components/breadcrumbs',
   'components/button',
   'components/card',
+  'components/carousel',
   'components/combobox',
   'components/copy-button',
   'components/date-picker',
