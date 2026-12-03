@@ -97,6 +97,7 @@ export class App {}
 | `…/select`                    | `LgSelect`                                                                                                                          |
 | `…/separator`                 | `LgSeparator`                                                                                                                       |
 | `…/skeleton`                  | `LgSkeleton`                                                                                                                        |
+| `…/splitter`                  | `LgSplitter`                                                                                                                        |
 | `…/stepper`                   | `LgStepper`                                                                                                                         |
 | `…/table`                     | `LgTable`, `LgSortHeader`, `LgTableScroll`, `lgSortRows`                                                                            |
 | `…/tabs`                      | `LgTabs`, `LgTab`, `LgTabPanel`                                                                                                     |

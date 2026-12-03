@@ -16,6 +16,7 @@ export {
   LgPopoverHarness,
   LgRangeSliderHarness,
   LgSelectHarness,
+  LgSplitterHarness,
   LgTabHarness,
   LgTabsHarness,
   LgTagInputHarness,

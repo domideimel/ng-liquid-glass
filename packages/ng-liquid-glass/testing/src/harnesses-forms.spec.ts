@@ -1,3 +1,4 @@
+import { TestKey } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -9,6 +10,7 @@ import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
 import { LgPopover, LgPopoverTrigger } from '@domideimel/ng-liquid-glass/popover';
 import { type LgRange, LgRangeSlider } from '@domideimel/ng-liquid-glass/range-slider';
 import { LgSelect } from '@domideimel/ng-liquid-glass/select';
+import { LgSplitter } from '@domideimel/ng-liquid-glass/splitter';
 import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
 import {
@@ -20,6 +22,7 @@ import {
   LgPopoverHarness,
   LgRangeSliderHarness,
   LgSelectHarness,
+  LgSplitterHarness,
   LgTagInputHarness,
   LgTreeHarness,
 } from './harnesses';
@@ -36,6 +39,7 @@ import {
     LgPopoverTrigger,
     LgRangeSlider,
     LgSelect,
+    LgSplitter,
     LgTagInput,
     LgTree,
   ],
@@ -52,6 +56,10 @@ import {
     <lg-range-slider label="Price" [(value)]="price" />
     <label for="arrival">Arrival</label>
     <lg-date-picker id="arrival" [(value)]="arrival" />
+    <lg-splitter label="Files" min="20" [(position)]="split"
+      ><div lgSplitterStart>A</div>
+      <div lgSplitterEnd>B</div></lg-splitter
+    >
     <lg-date-range-picker label="Stay" [(value)]="stay" />
     <button type="button" [lgDisclosure]="more">More</button>
     <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
@@ -73,6 +81,7 @@ class Host {
   readonly chosenDays = signal<string | readonly string[] | null>(['Tue']);
   readonly price = signal<LgRange>([20, 80]);
   readonly arrival = signal<string | null>('2033-11-22');
+  readonly split = signal(50);
   readonly stay = signal<LgDateRange | null>(['2033-11-20', '2033-11-24']);
 }
 
@@ -169,6 +178,16 @@ describe('testing harnesses (selection and disclosure)', () => {
     await picker.pickRange('2033-11-08', '2033-11-02');
     expect(host.stay()).toEqual(['2033-11-02', '2033-11-08']);
     await expect(picker.pickRange('2040-01-01', '2040-01-02')).rejects.toThrow('no day');
+  });
+
+  it('splitter: read and move the separator', async () => {
+    const { host, loader } = await setup();
+    const splitter = await loader.getHarness(LgSplitterHarness);
+    expect(await splitter.getPosition()).toBe(50);
+    await splitter.press(TestKey.RIGHT_ARROW);
+    expect(host.split()).toBe(55);
+    await splitter.press(TestKey.HOME);
+    expect(await splitter.getPosition()).toBe(20);
   });
 
   it('tag input: add and remove tags', async () => {

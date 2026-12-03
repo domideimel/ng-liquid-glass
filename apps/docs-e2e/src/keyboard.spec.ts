@@ -246,6 +246,21 @@ test('date range picker: pick a start and an end in the calendar', async ({ page
   await expect(page.getByRole('textbox', { name: 'Start date' })).toHaveValue('11/27/2033');
 });
 
+test('splitter: arrow keys, Home/End and Enter move the separator', async ({ page }) => {
+  await page.goto('components/splitter');
+  const separator = page.getByRole('separator', { name: 'Files' });
+  await separator.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(separator).toHaveAttribute('aria-valuenow', '35');
+  await expect(page.getByText('Files pane: 35 %')).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(separator).toHaveAttribute('aria-valuenow', '70');
+  await page.keyboard.press('Enter');
+  await expect(separator).toHaveAttribute('aria-valuenow', '20');
+  await page.keyboard.press('Enter');
+  await expect(separator).toHaveAttribute('aria-valuenow', '70');
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });
