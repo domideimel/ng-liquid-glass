@@ -484,6 +484,40 @@ export class LgListboxHarness extends ComponentHarness {
   }
 }
 
+/** `lg-range-slider`. */
+export class LgRangeSliderHarness extends ComponentHarness {
+  static hostSelector = 'lg-range-slider';
+  private readonly thumbs = this.locatorForAll('input[type="range"]');
+
+  /** The current `[start, end]`. */
+  async getValue(): Promise<[number, number]> {
+    const [start, end] = await this.thumbs();
+    return [Number(await start?.getProperty<string>('value')), Number(await end?.getProperty<string>('value'))];
+  }
+
+  async isDisabled(): Promise<boolean> {
+    const [start] = await this.thumbs();
+    return (await start?.getProperty<boolean>('disabled')) === true;
+  }
+
+  /** Moves the start thumb, as dragging it would (it stops at the end thumb). */
+  async setStart(value: number): Promise<void> {
+    await this.setThumb(0, value);
+  }
+
+  /** Moves the end thumb, as dragging it would (it stops at the start thumb). */
+  async setEnd(value: number): Promise<void> {
+    await this.setThumb(1, value);
+  }
+
+  private async setThumb(index: number, value: number): Promise<void> {
+    const thumb = (await this.thumbs())[index];
+    if (!thumb) throw new Error('lg-range-slider has no thumbs');
+    await thumb.setInputValue(String(value));
+    await thumb.dispatchEvent('input');
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';

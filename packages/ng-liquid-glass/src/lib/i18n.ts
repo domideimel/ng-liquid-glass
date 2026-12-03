@@ -42,6 +42,9 @@ export interface LgI18n {
   copyFailed: string;
   /** The button of `lg-inline-undo`. */
   undo: string;
+  /** Names of `lg-range-slider`'s two thumbs. */
+  rangeMinimum: string;
+  rangeMaximum: string;
 }
 
 export const LG_I18N_DEFAULTS: LgI18n = {
@@ -75,6 +78,8 @@ export const LG_I18N_DEFAULTS: LgI18n = {
   copied: 'Copied',
   copyFailed: "Couldn't copy. Select the text and copy it yourself.",
   undo: 'Undo',
+  rangeMinimum: 'Minimum',
+  rangeMaximum: 'Maximum',
 };
 
 export const LG_I18N = new InjectionToken<LgI18n>('LG_I18N', {

@@ -26,6 +26,7 @@ export const DEMO_PAGES = [
   'components/pagination',
   'components/popover',
   'components/progress',
+  'components/range-slider',
   'components/segmented',
   'components/select',
   'components/separator',

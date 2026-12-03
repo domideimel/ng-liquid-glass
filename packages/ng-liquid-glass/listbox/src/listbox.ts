@@ -25,7 +25,6 @@ interface LgListboxGroup<T> {
   selector: 'lg-listbox',
   host: { class: 'block' },
   template: `
-    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- the listbox itself is focusable (tabindex), options are reached via aria-activedescendant -->
     <div
       #list
       role="listbox"

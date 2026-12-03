@@ -4,13 +4,22 @@ import { TestBed } from '@angular/core/testing';
 import { LgListbox } from '@domideimel/ng-liquid-glass/listbox';
 import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
 import { LgPopover, LgPopoverTrigger } from '@domideimel/ng-liquid-glass/popover';
+import { type LgRange, LgRangeSlider } from '@domideimel/ng-liquid-glass/range-slider';
 import { LgSelect } from '@domideimel/ng-liquid-glass/select';
 import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
-import { LgListboxHarness, LgNumberFieldHarness, LgPopoverHarness, LgSelectHarness, LgTagInputHarness, LgTreeHarness } from './harnesses';
+import {
+  LgListboxHarness,
+  LgNumberFieldHarness,
+  LgPopoverHarness,
+  LgRangeSliderHarness,
+  LgSelectHarness,
+  LgTagInputHarness,
+  LgTreeHarness,
+} from './harnesses';
 
 @Component({
-  imports: [LgListbox, LgNumberField, LgPopover, LgPopoverTrigger, LgSelect, LgTagInput, LgTree],
+  imports: [LgListbox, LgNumberField, LgPopover, LgPopoverTrigger, LgRangeSlider, LgSelect, LgTagInput, LgTree],
   template: `
     <lg-number-field min="1" max="8" [valueText]="bars" [(value)]="count" />
     <label for="plan">Plan</label>
@@ -21,6 +30,7 @@ import { LgListboxHarness, LgNumberFieldHarness, LgPopoverHarness, LgSelectHarne
     <lg-popover #info label="Info">Version 2</lg-popover>
     <lg-tree label="Files" [nodes]="files" [(value)]="file" [(expanded)]="expanded" />
     <lg-listbox label="Days" multiple [options]="days" [(value)]="chosenDays" />
+    <lg-range-slider label="Price" [(value)]="price" />
   `,
 })
 class Host {
@@ -37,6 +47,7 @@ class Host {
   readonly expanded = signal<readonly string[]>([]);
   readonly days = ['Mon', 'Tue', 'Wed'];
   readonly chosenDays = signal<string | readonly string[] | null>(['Tue']);
+  readonly price = signal<LgRange>([20, 80]);
 }
 
 async function setup() {
@@ -72,6 +83,17 @@ describe('testing harnesses (selection and disclosure)', () => {
     await listbox.clickOption(/^Tu/);
     expect(await listbox.getSelected()).toEqual(['Wed']);
     await expect(listbox.clickOption('Sun')).rejects.toThrow('no option');
+  });
+
+  it('range slider: read and move the thumbs', async () => {
+    const { host, loader } = await setup();
+    const slider = await loader.getHarness(LgRangeSliderHarness);
+    expect(await slider.getValue()).toEqual([20, 80]);
+    expect(await slider.isDisabled()).toBe(false);
+    await slider.setStart(30);
+    await slider.setEnd(10);
+    expect(host.price()).toEqual([30, 30]);
+    expect(await slider.getValue()).toEqual([30, 30]);
   });
 
   it('tag input: add and remove tags', async () => {

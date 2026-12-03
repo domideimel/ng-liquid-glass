@@ -11,6 +11,7 @@ export {
   LgNumberFieldHarness,
   LgPaginationHarness,
   LgPopoverHarness,
+  LgRangeSliderHarness,
   LgSelectHarness,
   LgTabHarness,
   LgTabsHarness,
