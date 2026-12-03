@@ -78,6 +78,6 @@ export class LgSwitch extends LgNativeControl {}
 /** A native range slider with a 44 px tall hit area. */
 @Directive({
   selector: 'input[type=range][lgSlider]',
-  host: { class: 'lg-focus-ring block h-lg-control w-full cursor-pointer accent-lg-primary disabled:cursor-not-allowed' },
+  host: { class: 'lg-focus-ring m-0 block h-lg-control w-full cursor-pointer accent-lg-primary disabled:cursor-not-allowed' },
 })
 export class LgSlider extends LgNativeControl {}

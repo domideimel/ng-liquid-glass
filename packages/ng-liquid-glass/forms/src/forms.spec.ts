@@ -235,4 +235,16 @@ describe('choice controls', () => {
     expect(screen.getByRole('slider', { name: 'Volume' })).toHaveValue('5');
     await expectNoA11yViolations();
   });
+
+  it('keeps a full-width slider inside its container', async () => {
+    await render(`<div style="width: 300px"><label for="v">Volume</label><input id="v" type="range" lgSlider /></div>`, {
+      imports: [LgSlider],
+    });
+    const slider = screen.getByRole('slider', { name: 'Volume' });
+    const box = (slider.parentElement as HTMLElement).getBoundingClientRect();
+    const rect = slider.getBoundingClientRect();
+    // Browsers give range inputs a default margin, which would push a 100 % wide slider out of its container.
+    expect(rect.left).toBeGreaterThanOrEqual(box.left);
+    expect(rect.right).toBeLessThanOrEqual(box.right);
+  });
 });
