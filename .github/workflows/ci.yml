@@ -57,6 +57,9 @@ jobs:
         run: node tools/size-report.mjs
       - name: Server-side rendering smoke test
         run: node tools/ssr-smoke.mjs
+      # Renders on the server again, then hydrates in Chromium: no hydration errors, DOM and focus kept.
+      - name: Client-side hydration test
+        run: node tools/hydration-test.mjs
 
       - name: Collect reports
         if: always()
