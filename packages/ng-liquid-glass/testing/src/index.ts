@@ -3,6 +3,7 @@ export {
   LgAlertHarness,
   LgButtonHarness,
   LgComboboxHarness,
+  LgDatePickerHarness,
   LgDialogHarness,
   LgDisclosureHarness,
   LgFormFieldHarness,

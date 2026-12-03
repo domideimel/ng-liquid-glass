@@ -555,6 +555,47 @@ export class LgDisclosureHarness extends ComponentHarness {
   }
 }
 
+/** `lg-date-picker`. */
+export class LgDatePickerHarness extends ComponentHarness {
+  static hostSelector = 'lg-date-picker';
+  private readonly input = this.locatorFor('input');
+  private readonly button = this.locatorFor('button[aria-haspopup="dialog"]');
+
+  /** The text in the field, as the user sees it (e.g. `11/22/2033`). */
+  async getText(): Promise<string> {
+    return (await this.input()).getProperty<string>('value');
+  }
+
+  /** Types a date into the field and leaves it, as a user would. */
+  async setText(text: string): Promise<void> {
+    const input = await this.input();
+    await input.clear();
+    if (text) await input.sendKeys(text);
+    await input.dispatchEvent('change');
+    await input.blur();
+  }
+
+  async isInvalid(): Promise<boolean> {
+    return (await (await this.input()).getAttribute('aria-invalid')) === 'true';
+  }
+
+  async isCalendarOpen(): Promise<boolean> {
+    return (await (await this.button()).getAttribute('aria-expanded')) === 'true';
+  }
+
+  async openCalendar(): Promise<void> {
+    if (!(await this.isCalendarOpen())) await (await this.button()).click();
+  }
+
+  /** Opens the calendar and clicks the day with this ISO date (`2033-11-22`) in the month shown. */
+  async pickDate(date: string): Promise<void> {
+    await this.openCalendar();
+    const day = await this.locatorForOptional(`[data-date="${date}"]`)();
+    if (!day) throw new Error(`lg-date-picker shows no day ${date}`);
+    await day.click();
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';

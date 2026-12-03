@@ -45,6 +45,19 @@ export interface LgI18n {
   /** Names of `lg-range-slider`'s two thumbs. */
   rangeMinimum: string;
   rangeMaximum: string;
+  /** `lg-date-picker` and `lg-calendar` texts. The placeholders spell the expected format, e.g. dd.mm.yyyy. */
+  chooseDate: string;
+  previousMonth: string;
+  nextMonth: string;
+  previousYear: string;
+  nextYear: string;
+  dayPlaceholder: string;
+  monthPlaceholder: string;
+  yearPlaceholder: string;
+  /** Hint below the date field; `pattern` is e.g. `dd.mm.yyyy`. */
+  dateFormat: (pattern: string) => string;
+  /** Shown when the typed text isn't a date. */
+  invalidDate: (pattern: string) => string;
 }
 
 export const LG_I18N_DEFAULTS: LgI18n = {
@@ -80,6 +93,16 @@ export const LG_I18N_DEFAULTS: LgI18n = {
   undo: 'Undo',
   rangeMinimum: 'Minimum',
   rangeMaximum: 'Maximum',
+  chooseDate: 'Choose date',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  previousYear: 'Previous year',
+  nextYear: 'Next year',
+  dayPlaceholder: 'dd',
+  monthPlaceholder: 'mm',
+  yearPlaceholder: 'yyyy',
+  dateFormat: (pattern) => `Format: ${pattern}`,
+  invalidDate: (pattern) => `Enter a date as ${pattern}.`,
 };
 
 export const LG_I18N = new InjectionToken<LgI18n>('LG_I18N', {

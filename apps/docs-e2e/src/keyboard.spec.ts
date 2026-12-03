@@ -202,6 +202,33 @@ test('disclosure: Enter toggles the panel, collapsed content is out of the tab o
   await expect(button).toHaveAttribute('aria-expanded', 'true');
 });
 
+test('date picker: type a date, or pick one in the calendar with the keyboard', async ({ page }) => {
+  await page.goto('components/date-picker');
+  const field = page.getByRole('textbox', { name: /Check-in/ });
+  await expect(field).toHaveValue('11/22/2033');
+  await field.fill('12/24/2033');
+  await field.press('Tab');
+  await expect(page.getByText('Value: 2033-12-24')).toBeVisible();
+
+  const button = page.getByRole('button', { name: /^Choose date/ });
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: 'Choose date' });
+  await expect(dialog.getByRole('heading', { name: 'December 2033' })).toBeVisible();
+  await expect(dialog.getByRole('gridcell', { name: 'Saturday, December 24, 2033' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('PageDown');
+  await expect(dialog.getByRole('heading', { name: 'January 2034' })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  await expect(page.getByText('Value: 2034-01-25')).toBeVisible();
+
+  await button.click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(field).toHaveValue('01/25/2034');
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

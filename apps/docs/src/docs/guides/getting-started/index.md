@@ -72,8 +72,10 @@ export class App {}
 | `…/badge`                     | `LgBadge`                                                                                                                           |
 | `…/breadcrumbs`               | `LgBreadcrumbs`                                                                                                                     |
 | `…/button`                    | `LgButton`                                                                                                                          |
+| `…/calendar`                  | `LgCalendar`, `LgIsoDate` and date helpers (`lgParseDate`, `lgFormatDate` …)                                                        |
 | `…/card`                      | `LgCard`                                                                                                                            |
 | `…/combobox`                  | `LgCombobox` (typeahead)                                                                                                            |
+| `…/date-picker`               | `LgDatePicker`                                                                                                                      |
 | `…/dialog`                    | `LgDialog` (also drawers and sheets), `LgDialogTitle`, `LgDialogClose`                                                              |
 | `…/disclosure`                | `LgDisclosure`, `LgDisclosurePanel`                                                                                                 |
 | `…/file-input`                | `LgFileInput`                                                                                                                       |
