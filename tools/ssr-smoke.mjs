@@ -89,6 +89,7 @@ const expected = [
     /aria-selected="true"[^>]*aria-label="Tuesday, November 22, 2033"|aria-label="Tuesday, November 22, 2033"[^>]*aria-selected="true"/,
   ],
   ['date range fields', /value="11\/20\/2033"[\s\S]*value="11\/24\/2033"/],
+  ['splitter', /role="separator"[^>]*aria-valuenow="30"|aria-valuenow="30"[^>]*role="separator"/],
   ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);

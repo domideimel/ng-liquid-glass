@@ -34,6 +34,7 @@ import { LgToolbar } from '@domideimel/ng-liquid-glass/toolbar';
 import { LgSortHeader, LgTable, LgTableScroll } from '@domideimel/ng-liquid-glass/table';
 import { LgPopover, LgPopoverTrigger } from '@domideimel/ng-liquid-glass/popover';
 import { LgThemeSwitcher } from '@domideimel/ng-liquid-glass/theme';
+import { LgSplitter } from '@domideimel/ng-liquid-glass/splitter';
 import { LgStepper } from '@domideimel/ng-liquid-glass/stepper';
 import { LgSelect } from '@domideimel/ng-liquid-glass/select';
 import { LgNav, LgNavGroup, LgNavLink } from '@domideimel/ng-liquid-glass/navigation';
@@ -139,6 +140,7 @@ Component({
     LgCalendar,
     LgDatePicker,
     LgDateRangePicker,
+    LgSplitter,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -220,6 +222,7 @@ Component({
         <label for="arrival">Arrival</label>
         <lg-date-picker id="arrival" value="2033-11-22" />
         <lg-calendar value="2033-11-22" />
+        <lg-splitter label="Files" [position]="30"><nav lgSplitterStart>Files</nav><div lgSplitterEnd>Editor</div></lg-splitter>
         <lg-date-range-picker label="Stay" [value]="['2033-11-20', '2033-11-24']" />
         <button type="button" [lgDisclosure]="more">More</button>
         <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>

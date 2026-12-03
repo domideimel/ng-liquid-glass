@@ -1,4 +1,10 @@
-import { ComponentHarness, HarnessPredicate, type BaseHarnessFilters, type ComponentHarnessConstructor } from '@angular/cdk/testing';
+import {
+  ComponentHarness,
+  HarnessPredicate,
+  type BaseHarnessFilters,
+  type ComponentHarnessConstructor,
+  type TestKey,
+} from '@angular/cdk/testing';
 
 /** Filters by the visible text of the harness's host (or its label/title, as documented per harness). */
 export interface LgTextFilters extends BaseHarnessFilters {
@@ -635,6 +641,24 @@ export class LgDateRangePickerHarness extends ComponentHarness {
       if (!day) throw new Error(`lg-date-range-picker shows no day ${date}`);
       await day.click();
     }
+  }
+}
+
+/** `lg-splitter`. */
+export class LgSplitterHarness extends ComponentHarness {
+  static hostSelector = 'lg-splitter';
+  private readonly separator = this.locatorFor('[role="separator"]');
+
+  /** The start pane's share, in percent. */
+  async getPosition(): Promise<number> {
+    return Number(await (await this.separator()).getAttribute('aria-valuenow'));
+  }
+
+  /** Presses a key on the separator, e.g. `TestKey.RIGHT_ARROW`, `TestKey.HOME` or `TestKey.ENTER`. */
+  async press(key: TestKey): Promise<void> {
+    const separator = await this.separator();
+    await separator.focus();
+    await separator.sendKeys(key);
   }
 }
 

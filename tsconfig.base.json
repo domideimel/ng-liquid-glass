@@ -47,6 +47,7 @@
       "@domideimel/ng-liquid-glass/select": ["./packages/ng-liquid-glass/select/src/index.ts"],
       "@domideimel/ng-liquid-glass/separator": ["./packages/ng-liquid-glass/separator/src/index.ts"],
       "@domideimel/ng-liquid-glass/skeleton": ["./packages/ng-liquid-glass/skeleton/src/index.ts"],
+      "@domideimel/ng-liquid-glass/splitter": ["./packages/ng-liquid-glass/splitter/src/index.ts"],
       "@domideimel/ng-liquid-glass/stepper": ["./packages/ng-liquid-glass/stepper/src/index.ts"],
       "@domideimel/ng-liquid-glass/table": ["./packages/ng-liquid-glass/table/src/index.ts"],
       "@domideimel/ng-liquid-glass/tabs": ["./packages/ng-liquid-glass/tabs/src/index.ts"],

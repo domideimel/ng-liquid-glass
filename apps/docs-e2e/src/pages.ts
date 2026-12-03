@@ -34,6 +34,7 @@ export const DEMO_PAGES = [
   'components/select',
   'components/separator',
   'components/skeleton',
+  'components/splitter',
   'components/stepper',
   'components/table',
   'components/tabs',
