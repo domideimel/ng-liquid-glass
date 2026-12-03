@@ -275,6 +275,32 @@ test('carousel: buttons move between slides; no rotation with reduced motion unt
   await expect(news.getByRole('button', { name: 'Stop slide show' })).toBeVisible();
 });
 
+test('data grid: one Tab stop, arrows between cells, Enter into a cell button, Space selects', async ({ page }) => {
+  await page.goto('components/data-grid');
+  const grid = page.getByRole('grid', { name: 'Orders' });
+  const header = grid.getByRole('columnheader', { name: /Order/ });
+  await header.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(grid.getByRole('gridcell', { name: 'A-1001', exact: true })).toBeFocused();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Shift+Space');
+  await expect(page.getByText('Selected: A-1001, A-1002')).toBeVisible();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await expect(grid.getByRole('button', { name: 'Open A-1002' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Last opened: A-1002')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(grid.getByRole('button', { name: 'Open A-1002' }).locator('..')).toBeFocused();
+  // Sorting through the header's button keeps the grid navigable.
+  await page.keyboard.press('Control+Home');
+  await expect(header).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(header).toHaveAttribute('aria-sort', 'ascending');
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

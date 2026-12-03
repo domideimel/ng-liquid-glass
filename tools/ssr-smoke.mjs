@@ -92,6 +92,8 @@ const expected = [
   ['splitter', /role="separator"[^>]*aria-valuenow="30"|aria-valuenow="30"[^>]*role="separator"/],
   ['carousel', /aria-roledescription="carousel"/],
   ['carousel slide', /aria-roledescription="slide"[^>]*aria-label="1 of 2"|aria-label="1 of 2"[^>]*aria-roledescription="slide"/],
+  ['data grid', /role="grid"[^>]*aria-multiselectable="true"|aria-multiselectable="true"[^>]*role="grid"/],
+  ['selected grid row', /<tr[^>]*aria-selected="true"/],
   ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);

@@ -13,6 +13,7 @@ import { LgCard, LgCardActions, LgCardHeader } from '@domideimel/ng-liquid-glass
 import { LgCarousel, LgSlide } from '@domideimel/ng-liquid-glass/carousel';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgCalendar } from '@domideimel/ng-liquid-glass/calendar';
+import { LgDataGrid, LgDataGridRow } from '@domideimel/ng-liquid-glass/data-grid';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
 import { LgDateRangePicker } from '@domideimel/ng-liquid-glass/date-range-picker';
 import { LgDialog, LgDialogClose, LgDialogTitle } from '@domideimel/ng-liquid-glass/dialog';
@@ -144,6 +145,8 @@ Component({
     LgSplitter,
     LgCarousel,
     LgSlide,
+    LgDataGrid,
+    LgDataGridRow,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -225,6 +228,7 @@ Component({
         <label for="arrival">Arrival</label>
         <lg-date-picker id="arrival" value="2033-11-22" />
         <lg-calendar value="2033-11-22" />
+        <table lgDataGrid aria-label="People" rowSelection="multiple" [selection]="['ada']"><tbody><tr lgDataGridRow value="ada"><td>Ada</td></tr></tbody></table>
         <lg-carousel label="Offers" autoplay="5000"><div lgSlide>First</div><div lgSlide>Second</div></lg-carousel>
         <lg-splitter label="Files" [position]="30"><nav lgSplitterStart>Files</nav><div lgSplitterEnd>Editor</div></lg-splitter>
         <lg-date-range-picker label="Stay" [value]="['2033-11-20', '2033-11-24']" />
