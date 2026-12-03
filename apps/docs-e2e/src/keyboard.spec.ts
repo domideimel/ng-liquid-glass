@@ -186,6 +186,22 @@ test('range slider: thumbs move with the keyboard and stop at each other', async
   await expect(page.getByText('180 € to 180 €')).toBeVisible();
 });
 
+test('disclosure: Enter toggles the panel, collapsed content is out of the tab order', async ({ page }) => {
+  await page.goto('components/disclosure');
+  const button = page.getByRole('button', { name: 'Order details' });
+  const link = page.getByRole('link', { name: 'track parcel' });
+  await expect(link).toBeHidden();
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(link).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(link).toBeHidden();
+  await page.getByRole('button', { name: 'Show everything' }).click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+});
+
 test('toolbar: one tab stop, arrow keys between items', async ({ page }) => {
   await page.goto('components/toolbar');
   const toolbar = page.getByRole('toolbar', { name: 'Text formatting' });

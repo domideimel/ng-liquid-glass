@@ -81,6 +81,7 @@ const expected = [
   ['number field', /role="spinbutton"[^>]*aria-valuenow="4"|aria-valuenow="4"[^>]*role="spinbutton"/],
   ['listbox', /role="listbox"[^>]*aria-multiselectable="true"|aria-multiselectable="true"[^>]*role="listbox"/],
   ['range slider thumbs', /aria-label="Minimum"[\s\S]*aria-label="Maximum"/],
+  ['disclosure', /aria-expanded="false"[^>]*aria-controls="lg-disclosure|aria-controls="lg-disclosure[^"]*"[^>]*aria-expanded="false"/],
   ['selected listbox option', /role="option"[^>]*aria-selected="true"|aria-selected="true"[^>]*role="option"/],
 ];
 const missing = expected.filter(([, pattern]) => !pattern.test(html)).map(([name]) => name);

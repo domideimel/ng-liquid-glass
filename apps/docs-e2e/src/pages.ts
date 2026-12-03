@@ -12,6 +12,7 @@ export const DEMO_PAGES = [
   'components/combobox',
   'components/copy-button',
   'components/dialog',
+  'components/disclosure',
   'components/file-input',
   'components/form-controls',
   'components/kbd',

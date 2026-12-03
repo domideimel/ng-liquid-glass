@@ -518,6 +518,43 @@ export class LgRangeSliderHarness extends ComponentHarness {
   }
 }
 
+/** `button[lgDisclosure]` and the `lg-disclosure-panel` it controls. Filter by `text`. */
+export class LgDisclosureHarness extends ComponentHarness {
+  static hostSelector = 'button[data-lg-disclosure]';
+
+  /** Finds a disclosure by its button's text. */
+  static with(options: LgTextFilters = {}): HarnessPredicate<LgDisclosureHarness> {
+    return withText(LgDisclosureHarness, options, (h) => h.getText());
+  }
+
+  async getText(): Promise<string> {
+    return (await this.host()).text();
+  }
+
+  async isExpanded(): Promise<boolean> {
+    return (await (await this.host()).getAttribute('aria-expanded')) === 'true';
+  }
+
+  async toggle(): Promise<void> {
+    await (await this.host()).click();
+  }
+
+  async expand(): Promise<void> {
+    if (!(await this.isExpanded())) await this.toggle();
+  }
+
+  async collapse(): Promise<void> {
+    if (await this.isExpanded()) await this.toggle();
+  }
+
+  /** The text of the panel the button controls. */
+  async getPanelText(): Promise<string> {
+    const id = await (await this.host()).getAttribute('aria-controls');
+    const panel = await this.documentRootLocatorFactory().locatorFor(`#${id ?? ''}`)();
+    return panel.text();
+  }
+}
+
 /** `lg-tag-input`. */
 export class LgTagInputHarness extends ComponentHarness {
   static hostSelector = 'lg-tag-input';
