@@ -1,4 +1,4 @@
-import { PLATFORM_ID } from '@angular/core';
+import { PLATFORM_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
@@ -25,6 +25,49 @@ describe('LgThemeSwitcher', () => {
     expect(document.documentElement).not.toHaveAttribute('data-theme');
     expect(localStorage.getItem('lg-theme')).toBeNull();
     await expectNoA11yViolations();
+  });
+
+  it('fills its container, drops the icons when narrow and stacks below stackBelow', async () => {
+    const width = signal(480);
+    const { fixture } = await render(`<div [style.width.px]="width()"><lg-theme-switcher fill stackBelow="12rem" /></div>`, {
+      imports: [LgThemeSwitcher],
+      componentProperties: { width },
+    });
+    const group = screen.getByRole('group', { name: 'Theme' });
+    const labels = () => [...group.querySelectorAll('label')].map((label) => label.getBoundingClientRect());
+    const iconsShown = () => [...group.querySelectorAll('svg')].map((svg) => getComputedStyle(svg).display !== 'none');
+    const settle = async (px: number) => {
+      width.set(px);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+
+    expect(group.getBoundingClientRect().width).toBe(480);
+    let rects = labels();
+    const widths = rects.map((r) => r.width);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+    expect(new Set(rects.map((r) => r.top)).size).toBe(1);
+    expect(iconsShown()).toEqual([true, true, true]);
+
+    // Narrower than 20rem: one row without icons.
+    await settle(260);
+    expect(iconsShown()).toEqual([false, false, false]);
+    expect(new Set(labels().map((r) => r.top)).size).toBe(1);
+
+    // Narrower than stackBelow: one column.
+    await settle(160);
+    rects = labels();
+    expect(new Set(rects.map((r) => r.left)).size).toBe(1);
+    expect(new Set(rects.map((r) => r.top)).size).toBe(3);
+    expect(screen.getByRole('radio', { name: 'Dark' })).toBeInTheDocument();
+    await expectNoA11yViolations();
+  });
+
+  it('keeps its icons and inline size without fill', async () => {
+    await render(`<div class="@container" style="width: 200px"><lg-theme-switcher /></div>`, { imports: [LgThemeSwitcher] });
+    const group = screen.getByRole('group', { name: 'Theme' });
+    expect(getComputedStyle(group).display).toBe('inline-flex');
+    expect([...group.querySelectorAll('svg')].every((svg) => getComputedStyle(svg).display !== 'none')).toBe(true);
   });
 
   it('restores the stored choice', async () => {

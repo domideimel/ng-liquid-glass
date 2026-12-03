@@ -2,6 +2,10 @@
 
 {{ NgDocActions.demo("ThemeDemo") }}
 
+In a settings panel or a narrow sidebar, add `fill`: the switcher then takes its container's full width with equal-width options, and drops the icons when it is narrower than 20rem (the labels stay). `stackBelow` stacks the options in one column below the width you give, as for the [segmented control](components/segmented).
+
+{{ NgDocActions.demo("ThemeFillDemo") }}
+
 For installed PWAs, let `LgTheme` keep `<meta name="theme-color">` equal to the page background, so the status bar follows the theme (and the operating system in `system` mode):
 
 ```typescript

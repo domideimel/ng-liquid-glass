@@ -61,6 +61,75 @@ describe('LgSegmented', () => {
   });
 });
 
+describe('LgSegmented fill', () => {
+  const segments = (legend: string) =>
+    [...screen.getByRole('group', { name: legend }).querySelectorAll('label')].map((label) => label.getBoundingClientRect());
+
+  it('fills its container with equal segments in one row', async () => {
+    await render(
+      `
+        <div style="width: 480px">
+          <fieldset lgSegmented fill>
+            <legend>Sort</legend>
+            <label lgSegment><input type="radio" name="s" checked /> A</label>
+            <label lgSegment><input type="radio" name="s" /> A much longer label</label>
+            <label lgSegment><input type="radio" name="s" /> C</label>
+          </fieldset>
+        </div>
+      `,
+      { imports: [LgSegmented, LgSegment] },
+    );
+    const group = screen.getByRole('group', { name: 'Sort' });
+    expect(group.getBoundingClientRect().width).toBe(480);
+    const rects = segments('Sort');
+    const widths = rects.map((r) => r.width);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+    expect(new Set(rects.map((r) => r.top)).size).toBe(1);
+    expect(group.style.getPropertyValue('--lg-segmented-stack')).toBe('');
+    await expectNoA11yViolations();
+  });
+
+  it('stacks the segments in one column below stackBelow, and keeps one row above it', async () => {
+    const width = signal(200);
+    const { fixture } = await render(
+      `
+        <div [style.width.px]="width()">
+          <fieldset lgSegmented fill stackBelow="20rem">
+            <legend>Size</legend>
+            <label lgSegment><input type="radio" name="z" checked /> Small</label>
+            <label lgSegment><input type="radio" name="z" /> Medium</label>
+            <label lgSegment><input type="radio" name="z" /> Large</label>
+          </fieldset>
+        </div>
+      `,
+      { imports: [LgSegmented, LgSegment], componentProperties: { width } },
+    );
+    let rects = segments('Size');
+    expect(new Set(rects.map((r) => r.left)).size).toBe(1);
+    const tops = rects.map((r) => r.top);
+    expect(new Set(tops).size).toBe(3);
+    expect(tops).toEqual([...tops].sort((x, y) => x - y));
+    // Every target stays at least 44 px high when stacked.
+    for (const rect of rects) expect(rect.height).toBeGreaterThanOrEqual(44);
+
+    width.set(400);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    rects = segments('Size');
+    expect(new Set(rects.map((r) => r.top)).size).toBe(1);
+  });
+
+  it('ignores stackBelow without fill', async () => {
+    await render(
+      `<fieldset lgSegmented stackBelow="20rem"><legend>Plain</legend><label lgSegment><input type="radio" name="p" /> One</label></fieldset>`,
+      { imports: [LgSegmented, LgSegment] },
+    );
+    const group = screen.getByRole('group', { name: 'Plain' });
+    expect(getComputedStyle(group).display).toBe('inline-flex');
+    expect(group.style.getPropertyValue('--lg-segmented-stack')).toBe('');
+  });
+});
+
 describe('LgToggle', () => {
   it('toggles aria-pressed and updates its model', async () => {
     const bold = signal(false);
