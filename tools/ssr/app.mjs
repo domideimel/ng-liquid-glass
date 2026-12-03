@@ -13,6 +13,7 @@ import { LgCard, LgCardActions, LgCardHeader } from '@domideimel/ng-liquid-glass
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgCalendar } from '@domideimel/ng-liquid-glass/calendar';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
+import { LgDateRangePicker } from '@domideimel/ng-liquid-glass/date-range-picker';
 import { LgDialog, LgDialogClose, LgDialogTitle } from '@domideimel/ng-liquid-glass/dialog';
 import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
 import * as forms from '@domideimel/ng-liquid-glass/forms';
@@ -137,6 +138,7 @@ Component({
     LgRangeSlider,
     LgCalendar,
     LgDatePicker,
+    LgDateRangePicker,
   ],
   template: `
     <a lgSkipLink href="#main">Skip to content</a>
@@ -218,6 +220,7 @@ Component({
         <label for="arrival">Arrival</label>
         <lg-date-picker id="arrival" value="2033-11-22" />
         <lg-calendar value="2033-11-22" />
+        <lg-date-range-picker label="Stay" [value]="['2033-11-20', '2033-11-24']" />
         <button type="button" [lgDisclosure]="more">More</button>
         <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
       </div>

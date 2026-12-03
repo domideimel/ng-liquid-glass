@@ -4,6 +4,7 @@ export {
   LgButtonHarness,
   LgComboboxHarness,
   LgDatePickerHarness,
+  LgDateRangePickerHarness,
   LgDialogHarness,
   LgDisclosureHarness,
   LgFormFieldHarness,

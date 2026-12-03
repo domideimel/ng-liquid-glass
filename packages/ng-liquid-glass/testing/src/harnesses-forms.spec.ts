@@ -2,6 +2,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LgDatePicker } from '@domideimel/ng-liquid-glass/date-picker';
+import { type LgDateRange, LgDateRangePicker } from '@domideimel/ng-liquid-glass/date-range-picker';
 import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
 import { LgListbox } from '@domideimel/ng-liquid-glass/listbox';
 import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
@@ -12,6 +13,7 @@ import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
 import {
   LgDatePickerHarness,
+  LgDateRangePickerHarness,
   LgDisclosureHarness,
   LgListboxHarness,
   LgNumberFieldHarness,
@@ -25,6 +27,7 @@ import {
 @Component({
   imports: [
     LgDatePicker,
+    LgDateRangePicker,
     LgDisclosure,
     LgDisclosurePanel,
     LgListbox,
@@ -49,6 +52,7 @@ import {
     <lg-range-slider label="Price" [(value)]="price" />
     <label for="arrival">Arrival</label>
     <lg-date-picker id="arrival" [(value)]="arrival" />
+    <lg-date-range-picker label="Stay" [(value)]="stay" />
     <button type="button" [lgDisclosure]="more">More</button>
     <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
   `,
@@ -69,6 +73,7 @@ class Host {
   readonly chosenDays = signal<string | readonly string[] | null>(['Tue']);
   readonly price = signal<LgRange>([20, 80]);
   readonly arrival = signal<string | null>('2033-11-22');
+  readonly stay = signal<LgDateRange | null>(['2033-11-20', '2033-11-24']);
 }
 
 async function setup() {
@@ -147,6 +152,23 @@ describe('testing harnesses (selection and disclosure)', () => {
     expect(host.arrival()).toBe('2033-11-25');
     expect(await picker.getText()).toBe('11/25/2033');
     await expect(picker.pickDate('2040-01-01')).rejects.toThrow('no day');
+  });
+
+  it('date range picker: type, read and pick ranges', async () => {
+    const { host, loader } = await setup();
+    const picker = await loader.getHarness(LgDateRangePickerHarness);
+    expect(await picker.getTexts()).toEqual(['11/20/2033', '11/24/2033']);
+    await picker.setTexts('12/20/2033', '12/24/2033');
+    expect(host.stay()).toEqual(['2033-12-20', '2033-12-24']);
+    await picker.setTexts('soon', '12/24/2033');
+    expect(await picker.isInvalid()).toBe(true);
+    await picker.setTexts('', '');
+    expect(host.stay()).toBeNull();
+
+    host.stay.set(['2033-11-20', '2033-11-24']);
+    await picker.pickRange('2033-11-08', '2033-11-02');
+    expect(host.stay()).toEqual(['2033-11-02', '2033-11-08']);
+    await expect(picker.pickRange('2040-01-01', '2040-01-02')).rejects.toThrow('no day');
   });
 
   it('tag input: add and remove tags', async () => {
