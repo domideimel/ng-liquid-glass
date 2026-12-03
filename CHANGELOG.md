@@ -1,3 +1,17 @@
+## 0.5.0 (2026-12-03)
+
+### 🚀 Features
+
+- **forms:** keep @angular/forms out of the forms entry point ([#72](https://github.com/domideimel/ng-liquid-glass/pull/72), [#70](https://github.com/domideimel/ng-liquid-glass/issues/70))
+
+### 🩹 Fixes
+
+- **forms:** fit date and time inputs into their column on iOS Safari ([#71](https://github.com/domideimel/ng-liquid-glass/pull/71), [#69](https://github.com/domideimel/ng-liquid-glass/issues/69))
+
+### ❤️ Thank You
+
+- Dominik Deimel @domideimel
+
 ## 0.4.0 (2026-11-28)
 
 ### 🚀 Features
