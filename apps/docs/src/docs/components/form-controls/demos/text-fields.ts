@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { form, FormField, maxLength, required } from '@angular/forms/signals';
 import { LgFormField, LgHint, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 import { LgStack } from '@domideimel/ng-liquid-glass/layout';
 
 @Component({
   selector: 'docs-text-fields-demo',
-  imports: [FormField, LgFormField, LgHint, LgInput, LgLabel, LgStack],
+  imports: [FormField, LgSignalField, LgFormField, LgHint, LgInput, LgLabel, LgStack],
   template: `
     <div lgStack gap="lg" class="max-w-md">
       <lg-form-field>

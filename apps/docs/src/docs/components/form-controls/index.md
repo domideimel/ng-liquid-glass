@@ -1,8 +1,8 @@
-Native inputs styled and connected to `lg-form-field`. All of them bind to Signal Forms with `[formField]`; see the [Forms guide](guides/forms).
+Native inputs styled and connected to `lg-form-field`. All of them bind to Signal Forms with `[formField]` plus `LgSignalField` from `@domideimel/ng-liquid-glass/forms/signals`; see the [Forms guide](guides/forms).
 
 {{ NgDocActions.demo("TextFieldsDemo") }}
 
-Dates, times and numbers use the native inputs (`type="date"`, `time`, `number`): the browser provides an accessible, localised picker and keyboard entry.
+Dates, times and numbers use the native inputs (`type="date"`, `time`, `number`): the browser provides an accessible, localised picker and keyboard entry. `lgInput` makes date and time inputs fill their column like text inputs, also in iOS Safari, which otherwise keeps them at their native width; tapping still opens the system picker.
 
 ## Checkbox, radio, switch and slider
 

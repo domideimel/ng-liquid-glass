@@ -1,11 +1,12 @@
 import { computed, DestroyRef, Directive, HostAttributeToken, inject } from '@angular/core';
-import { FORM_FIELD } from '@angular/forms/signals';
 import { lgUniqueId } from '@domideimel/ng-liquid-glass';
+import { LG_CONTROL_STATE } from './control-state';
 import { LG_FORM_FIELD, type LgFieldControl } from './form-field';
 
 /**
- * Shared behaviour of the native form controls: reads the Signal Forms state of a `[formField]`
- * on the same element and connects the control to its `lg-form-field`.
+ * Shared behaviour of the native form controls: reads the field state provided on the same element
+ * (`LG_CONTROL_STATE`, from `LgSignalField` for a Signal Forms `[formField]`) and connects the control
+ * to its `lg-form-field`.
  */
 @Directive({
   host: {
@@ -15,21 +16,15 @@ import { LG_FORM_FIELD, type LgFieldControl } from './form-field';
   },
 })
 export abstract class LgNativeControl implements LgFieldControl {
-  private readonly formField = inject(FORM_FIELD, { optional: true, self: true });
+  private readonly state = inject(LG_CONTROL_STATE, { optional: true, self: true });
   protected readonly field = inject(LG_FORM_FIELD, { optional: true });
 
   readonly id = inject(new HostAttributeToken('id'), { optional: true }) ?? lgUniqueId('lg-control');
 
   /** Invalid and touched, or the form field has a custom `error`. */
-  readonly showInvalid = computed(() => {
-    if (this.field?.error()) return true;
-    const state = this.formField?.state();
-    return state !== undefined && state.invalid() && state.touched();
-  });
-  readonly isRequired = computed(() => this.formField?.state().required() ?? false);
-  readonly errorMessages = computed(() =>
-    (this.formField?.errors() ?? []).map((error) => error.message).filter((message): message is string => !!message),
-  );
+  readonly showInvalid = computed(() => !!this.field?.error() || (!!this.state?.invalid() && this.state.touched()));
+  readonly isRequired = computed(() => this.state?.required() ?? false);
+  readonly errorMessages = computed(() => this.state?.errorMessages() ?? []);
 
   constructor() {
     const field = this.field;
@@ -42,12 +37,15 @@ export abstract class LgNativeControl implements LgFieldControl {
   }
 }
 
-/** A text input, textarea or native select (single selects get a drawn arrow, so Safari keeps their height). */
+/**
+ * A text input, textarea or native select. Single selects get a drawn arrow, so Safari keeps their height;
+ * date and time inputs drop their native look on iOS Safari, so they fit their column.
+ */
 @Directive({
   selector: 'input[lgInput], textarea[lgInput], select[lgInput]',
   host: {
     class:
-      'lg-focus-ring lg-select block min-h-lg-control w-full font-[inherit] rounded-lg-control border border-lg-control-border bg-lg-surface px-3 py-2 text-base text-lg-fg placeholder:text-lg-fg-muted disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-lg-danger',
+      'lg-focus-ring lg-select lg-date block box-border min-h-lg-control w-full font-[inherit] rounded-lg-control border border-lg-control-border bg-lg-surface px-3 py-2 text-base text-lg-fg placeholder:text-lg-fg-muted disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-lg-danger',
   },
 })
 export class LgInput extends LgNativeControl {}

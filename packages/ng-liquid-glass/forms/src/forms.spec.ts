@@ -1,14 +1,16 @@
 import { Component, signal } from '@angular/core';
 import { email, form, FormField, max, min, required } from '@angular/forms/signals';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { expectNoA11yViolations } from '../../test/a11y';
 import { LgCheckbox, LgInput, LgRadio, LgSlider, LgSwitch } from './control';
+import { LG_CONTROL_STATE, type LgControlState } from './control-state';
 import { LgError, LgFormField, LgHint, LgLabel } from './form-field';
 import { LgChoice, LgFieldset } from './layout';
 
 @Component({
-  imports: [FormField, LgFormField, LgLabel, LgHint, LgError, LgInput],
+  imports: [FormField, LgSignalField, LgFormField, LgLabel, LgHint, LgError, LgInput],
   template: `
     <lg-form-field>
       <label lgLabel>Email</label>
@@ -65,7 +67,7 @@ describe('lg-form-field', () => {
   it('shows a custom error at once, in place of validator messages', async () => {
     const error = signal<string | null>('Line 3, column 7: unexpected comma');
     @Component({
-      imports: [FormField, LgFormField, LgLabel, LgInput],
+      imports: [FormField, LgSignalField, LgFormField, LgLabel, LgInput],
       template: `
         <lg-form-field [error]="error()">
           <label lgLabel>JSON</label>
@@ -101,6 +103,47 @@ describe('lg-form-field', () => {
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
   });
 
+  it('binds Signal Forms without LgSignalField, but shows no field state', async () => {
+    @Component({
+      imports: [FormField, LgFormField, LgLabel, LgInput],
+      template: `<lg-form-field><label lgLabel>Email</label><input lgInput [formField]="profile.email" /></lg-form-field>`,
+    })
+    class Plain {
+      readonly profile = form(signal({ email: 'ada@example.com' }), (path) => {
+        required(path.email, { message: 'Email is required' });
+      });
+    }
+    const { fixture } = await render(Plain);
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    expect(input).toHaveValue('ada@example.com');
+    await userEvent.clear(input);
+    await userEvent.tab();
+    expect(fixture.componentInstance.profile.email().invalid()).toBe(true);
+    expect(input).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByText('*')).not.toBeInTheDocument();
+  });
+
+  it('reads the field state of any forms library from LG_CONTROL_STATE', async () => {
+    const touched = signal(false);
+    const state: LgControlState = {
+      invalid: () => true,
+      touched,
+      required: () => true,
+      errorMessages: () => ['Pick a colour', ''].filter(Boolean),
+    };
+    await render(`<lg-form-field><label lgLabel>Colour</label><input lgInput /></lg-form-field>`, {
+      imports: [LgFormField, LgLabel, LgInput],
+      configureTestBed: (testBed) =>
+        testBed.overrideDirective(LgInput, { add: { providers: [{ provide: LG_CONTROL_STATE, useValue: state }] } }),
+    });
+    const input = screen.getByRole('textbox', { name: /Colour/ });
+    expect(screen.getByText('*')).toBeInTheDocument();
+    expect(input).not.toHaveAttribute('aria-invalid');
+    touched.set(true);
+    expect(await screen.findByText('Pick a colour')).toBeVisible();
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
   it('keeps an explicit id and works without a form field', async () => {
     await render(`<label for="name">Name</label><input lgInput id="name" />`, { imports: [LgInput] });
     const input = screen.getByRole('textbox', { name: 'Name' });
@@ -133,10 +176,29 @@ describe('lg-form-field', () => {
     expect(Math.round(single.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     expect(getComputedStyle(screen.getByRole('listbox', { name: 'Many' })).appearance).not.toBe('none');
   });
+
+  it('fits date and time inputs into narrow grid columns', async () => {
+    await render(
+      // 22rem: a 440 px phone sheet, where iOS Safari pushed the second field past the edge.
+      `<div class="grid grid-cols-2 gap-4" style="width: 22rem">
+         <lg-form-field><label lgLabel>Start</label><input lgInput type="date" /></lg-form-field>
+         <lg-form-field><label lgLabel>At</label><input lgInput type="datetime-local" value="2026-01-01T10:00" /></lg-form-field>
+       </div>`,
+      { imports: [LgFormField, LgLabel, LgInput] },
+    );
+    const start = screen.getByLabelText('Start');
+    const at = screen.getByLabelText('At');
+    expect(getComputedStyle(start).minWidth).toBe('0px');
+    expect(Math.round(start.getBoundingClientRect().width)).toBe(Math.round(at.getBoundingClientRect().width));
+    expect(start.getBoundingClientRect().right).toBeLessThanOrEqual(at.getBoundingClientRect().left);
+    expect(at.parentElement?.parentElement?.scrollWidth).toBeLessThanOrEqual(352);
+    // Desktop browsers keep their native look (and calendar button); only iOS Safari drops it.
+    expect(getComputedStyle(start).appearance).not.toBe('none');
+  });
 });
 
 @Component({
-  imports: [FormField, LgCheckbox, LgRadio, LgSwitch, LgSlider, LgChoice, LgFieldset],
+  imports: [FormField, LgSignalField, LgCheckbox, LgRadio, LgSwitch, LgSlider, LgChoice, LgFieldset],
   template: `
     <label lgChoice><input type="checkbox" lgCheckbox [formField]="prefs.terms" /> Accept terms</label>
     <label lgChoice><input type="checkbox" lgSwitch [formField]="prefs.dark" /> Dark mode</label>

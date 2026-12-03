@@ -8,6 +8,7 @@ import { LgButton } from '@domideimel/ng-liquid-glass/button';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgDialog, LgDialogClose, LgDialogTitle } from '@domideimel/ng-liquid-glass/dialog';
 import { LgFormField, LgHint, LgInput, LgLabel } from '@domideimel/ng-liquid-glass/forms';
+import { LgSignalField } from '@domideimel/ng-liquid-glass/forms/signals';
 import { LgMenu, LgMenuItem, LgMenuTrigger } from '@domideimel/ng-liquid-glass/menu';
 import { LgPagination } from '@domideimel/ng-liquid-glass/pagination';
 import { LgTab, LgTabPanel, LgTabs } from '@domideimel/ng-liquid-glass/tabs';
@@ -27,6 +28,7 @@ import {
 
 @Component({
   imports: [
+    LgSignalField,
     LgAccordionItem,
     LgAlert,
     LgButton,
