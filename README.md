@@ -58,7 +58,7 @@ On every PR:
 - a comment with the bundle size and coverage, and their change against the base branch;
 - the built docs as the `docs-preview` artifact (download it, then `npx vite preview --outDir <folder>`).
 
-Actions are pinned to commit SHAs. Dependabot keeps npm packages and actions up to date, in a few grouped PRs.
+Actions are pinned to commit SHAs. Dependabot keeps npm packages and actions up to date, in a few grouped PRs. The browser jobs run in the `mcr.microsoft.com/playwright` image (pinned by digest), which ships the browsers and their system libraries. Dependabot doesn't update it: when it bumps Playwright, the jobs fail fast with the image tag to set in `ci.yml`.
 
 ### Branches and protection
 
@@ -67,7 +67,7 @@ Work happens on feature branches off `develop`, squash-merged into `develop`. A 
 Both branches are protected by the rulesets in [`.github/rulesets`](.github/rulesets):
 
 - changes only through pull requests, with all review threads resolved. `develop` takes squash merges only and keeps a linear history; `main` takes merge commits (from `develop`) and squash merges (hotfixes);
-- required checks, which must pass on an up-to-date branch: lint/typecheck/test/build, the docs build, e2e in Chromium, Firefox and WebKit, CodeQL, the PR title and dependency review;
+- required checks: lint/typecheck/test/build, the docs build, e2e in Chromium, Firefox and WebKit, CodeQL, the PR title and dependency review. On `main` they must pass on an up-to-date branch. On `develop` they needn't, so a PR doesn't need another CI round after every other merge, and auto-merge (`gh pr merge --auto --squash`) merges it as soon as its checks pass. CI on every push to `develop` catches two PRs that only break together;
 - no force pushes, no deletion;
 - only deploy keys may bypass them. The release and sync workflows push with the `RELEASE_DEPLOY_KEY` deploy key, because on a personal repository GitHub Actions itself can't be a bypass actor.
 

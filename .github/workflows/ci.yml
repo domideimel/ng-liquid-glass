@@ -20,6 +20,11 @@ jobs:
     name: Lint, typecheck, test, build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Browsers and their system libraries come with the image: nothing to download. Keep the tag equal to the
+    # playwright version in package.json; the playwright-image step below fails fast when they differ.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -31,8 +36,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5
-      - name: Install Chromium for browser tests
-        uses: ./.github/actions/playwright-browser
+      - name: Check the image's Chromium for browser tests
+        uses: ./.github/actions/playwright-image
         with:
           browser: chromium
 
@@ -101,6 +106,11 @@ jobs:
     needs: docs
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Browsers and their system libraries come with the image: nothing to download. Keep the tag equal to the
+    # playwright version in package.json; the playwright-image step below fails fast when they differ.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+      options: --user 1001
     strategy:
       fail-fast: false
       matrix:
@@ -113,7 +123,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: ./.github/actions/playwright-browser
+      - uses: ./.github/actions/playwright-image
         with:
           browser: ${{ matrix.browser }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -142,6 +152,11 @@ jobs:
     needs: docs
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Browsers and their system libraries come with the image: nothing to download. Keep the tag equal to the
+    # playwright version in package.json; the playwright-image step below fails fast when they differ.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -150,25 +165,34 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: ./.github/actions/playwright-browser
+      - uses: ./.github/actions/playwright-image
         with:
           browser: chromium
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: docs-preview
           path: dist/apps/docs/browser/
-      - name: Download the baseline screenshots
+      # The Playwright image has no gh CLI: find the run with the REST API, download with download-artifact.
+      - name: Find the baseline run
+        id: baseline
         if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'accept-visual-changes')
         env:
           GH_TOKEN: ${{ github.token }}
           BASELINE: ${{ github.base_ref == 'main' && github.head_ref == 'develop' && 'develop' || github.base_ref }}
-        run: |
-          run_id=$(gh run list --workflow CI --branch "$BASELINE" --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          if [ -n "$run_id" ] && gh run download "$run_id" --name visual-baselines --dir apps/docs-e2e/src/modes.spec.ts-snapshots; then
-            echo "Comparing with the screenshots of run $run_id on $BASELINE."
-          else
-            echo "::warning::No screenshots from $BASELINE yet; this run records them without comparing."
-          fi
+        run: node tools/baseline-run.mjs "$BASELINE"
+      - name: Download the baseline screenshots
+        id: baseline-download
+        if: steps.baseline.outputs.run-id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: visual-baselines
+          path: apps/docs-e2e/src/modes.spec.ts-snapshots/
+          run-id: ${{ steps.baseline.outputs.run-id }}
+          github-token: ${{ github.token }}
+      - name: Note a missing baseline
+        if: steps.baseline.conclusion == 'success' && (steps.baseline.outputs.run-id == '' || steps.baseline-download.outcome == 'failure')
+        run: echo "::warning::No screenshots from the base branch yet; this run records them without comparing."
       - name: Compare the screenshots
         run: pnpm nx e2e docs-e2e --excludeTaskDependencies -- --project=chromium --grep "visual regression" --update-snapshots="$UPDATE"
         env:
