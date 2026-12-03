@@ -37,18 +37,19 @@ Browser tests use Playwright's Chromium (`pnpm exec playwright install chromium`
 - **Unit tests:** run in real Chromium with the library's CSS (Tailwind without Preflight, plus the theme), so visibility and size assertions are real; every component is checked with axe-core. Coverage must stay ≥ 95 % statements, functions and lines and ≥ 90 % branches overall, and every file ≥ 90 % statements and lines and ≥ 85 % branches and functions (`tools/coverage-floor.mjs`).
 - **E2E:** every demo in light and dark mode is checked with axe, including the AAA rules, plus a 44 × 44 px target-size check.
 - **Bundle size:** every entry point must stay under 5 KB gzipped; apps only ship the entry points they import.
+- **SSR and hydration:** `tools/ssr-smoke.mjs` renders one instance of every component (`tools/ssr/app.mjs`) with `@angular/platform-server` and checks the markup. `tools/hydration-test.mjs` then hydrates that HTML in Chromium and fails on hydration errors or skipped components, on any server-rendered element that gets replaced, and when the user's focus, typed text or an open popover doesn't survive. Run both after `pnpm nx build ng-liquid-glass`.
 
 ## CI/CD
 
-| Workflow           | Trigger                       | Does                                                                                                                                                     |
-| ------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`           | push to `main`/`develop`, PRs | format check, lint, typecheck, unit tests, library build, size budget; one production docs build, shared by the e2e jobs in Chromium, Firefox and WebKit |
-| `pr.yml`           | PRs                           | Conventional Commits PR title (it becomes the squash commit and changelog entry); dependency review                                                      |
-| `docs.yml`         | push to `main`                | deploys the docs to GitHub Pages                                                                                                                         |
-| `sync-develop.yml` | push to `main`                | fast-forwards `develop` to `main` (after a release merge or the release commit)                                                                          |
-| `release.yml`      | manual                        | `nx release`: version, `CHANGELOG.md`, tag, GitHub release, publish to GitHub Packages and, once enabled, npmjs.com with provenance (dry run by default) |
-| `codeql.yml`       | push, PRs, weekly             | security analysis                                                                                                                                        |
-| `scorecard.yml`    | push to `main`, weekly        | OpenSSF Scorecard                                                                                                                                        |
+| Workflow           | Trigger                       | Does                                                                                                                                                                              |
+| ------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`           | push to `main`/`develop`, PRs | format check, lint, typecheck, unit tests, library build, size budget, SSR and hydration tests; one production docs build, shared by the e2e jobs in Chromium, Firefox and WebKit |
+| `pr.yml`           | PRs                           | Conventional Commits PR title (it becomes the squash commit and changelog entry); dependency review                                                                               |
+| `docs.yml`         | push to `main`                | deploys the docs to GitHub Pages                                                                                                                                                  |
+| `sync-develop.yml` | push to `main`                | fast-forwards `develop` to `main` (after a release merge or the release commit)                                                                                                   |
+| `release.yml`      | manual                        | `nx release`: version, `CHANGELOG.md`, tag, GitHub release, publish to GitHub Packages and, once enabled, npmjs.com with provenance (dry run by default)                          |
+| `codeql.yml`       | push, PRs, weekly             | security analysis                                                                                                                                                                 |
+| `scorecard.yml`    | push to `main`, weekly        | OpenSSF Scorecard                                                                                                                                                                 |
 
 On every PR:
 
