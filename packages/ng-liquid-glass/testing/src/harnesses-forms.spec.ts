@@ -1,6 +1,7 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
 import { LgListbox } from '@domideimel/ng-liquid-glass/listbox';
 import { LgNumberField } from '@domideimel/ng-liquid-glass/number-field';
 import { LgPopover, LgPopoverTrigger } from '@domideimel/ng-liquid-glass/popover';
@@ -9,6 +10,7 @@ import { LgSelect } from '@domideimel/ng-liquid-glass/select';
 import { LgTagInput } from '@domideimel/ng-liquid-glass/tag';
 import { LgTree, type LgTreeNode } from '@domideimel/ng-liquid-glass/tree';
 import {
+  LgDisclosureHarness,
   LgListboxHarness,
   LgNumberFieldHarness,
   LgPopoverHarness,
@@ -19,7 +21,18 @@ import {
 } from './harnesses';
 
 @Component({
-  imports: [LgListbox, LgNumberField, LgPopover, LgPopoverTrigger, LgRangeSlider, LgSelect, LgTagInput, LgTree],
+  imports: [
+    LgDisclosure,
+    LgDisclosurePanel,
+    LgListbox,
+    LgNumberField,
+    LgPopover,
+    LgPopoverTrigger,
+    LgRangeSlider,
+    LgSelect,
+    LgTagInput,
+    LgTree,
+  ],
   template: `
     <lg-number-field min="1" max="8" [valueText]="bars" [(value)]="count" />
     <label for="plan">Plan</label>
@@ -31,6 +44,8 @@ import {
     <lg-tree label="Files" [nodes]="files" [(value)]="file" [(expanded)]="expanded" />
     <lg-listbox label="Days" multiple [options]="days" [(value)]="chosenDays" />
     <lg-range-slider label="Price" [(value)]="price" />
+    <button type="button" [lgDisclosure]="more">More</button>
+    <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
   `,
 })
 class Host {
@@ -94,6 +109,19 @@ describe('testing harnesses (selection and disclosure)', () => {
     await slider.setEnd(10);
     expect(host.price()).toEqual([30, 30]);
     expect(await slider.getValue()).toEqual([30, 30]);
+  });
+
+  it('disclosure: expand, collapse and read the panel', async () => {
+    const { loader } = await setup();
+    const disclosure = await loader.getHarness(LgDisclosureHarness.with({ text: 'More' }));
+    expect(await disclosure.isExpanded()).toBe(false);
+    await disclosure.expand();
+    await disclosure.expand();
+    expect(await disclosure.isExpanded()).toBe(true);
+    expect(await disclosure.getPanelText()).toBe('Hidden details');
+    await disclosure.collapse();
+    await disclosure.collapse();
+    expect(await disclosure.isExpanded()).toBe(false);
   });
 
   it('tag input: add and remove tags', async () => {

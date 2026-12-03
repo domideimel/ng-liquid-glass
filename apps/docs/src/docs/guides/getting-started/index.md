@@ -75,6 +75,7 @@ export class App {}
 | `…/card`                      | `LgCard`                                                                                                                            |
 | `…/combobox`                  | `LgCombobox` (typeahead)                                                                                                            |
 | `…/dialog`                    | `LgDialog` (also drawers and sheets), `LgDialogTitle`, `LgDialogClose`                                                              |
+| `…/disclosure`                | `LgDisclosure`, `LgDisclosurePanel`                                                                                                 |
 | `…/file-input`                | `LgFileInput`                                                                                                                       |
 | `…/forms`                     | `LgFormField`, `LgLabel`, `LgHint`, `LgError`, `LgInput`, `LgCheckbox`, `LgRadio`, `LgSwitch`, `LgSlider`, `LgChoice`, `LgFieldset` |
 | `…/kbd`                       | `LgKbd`                                                                                                                             |

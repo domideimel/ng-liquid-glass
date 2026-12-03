@@ -12,6 +12,7 @@ import { LgButton } from '@domideimel/ng-liquid-glass/button';
 import { LgCard, LgCardActions, LgCardHeader } from '@domideimel/ng-liquid-glass/card';
 import { LgCombobox } from '@domideimel/ng-liquid-glass/combobox';
 import { LgDialog, LgDialogClose, LgDialogTitle } from '@domideimel/ng-liquid-glass/dialog';
+import { LgDisclosure, LgDisclosurePanel } from '@domideimel/ng-liquid-glass/disclosure';
 import * as forms from '@domideimel/ng-liquid-glass/forms';
 import * as layout from '@domideimel/ng-liquid-glass/layout';
 import { LgMenu, LgMenuItem, LgMenuTrigger } from '@domideimel/ng-liquid-glass/menu';
@@ -129,6 +130,8 @@ Component({
     LgInlineUndo,
     LgCopyButton,
     LgListbox,
+    LgDisclosure,
+    LgDisclosurePanel,
     LgRangeSlider,
   ],
   template: `
@@ -208,6 +211,8 @@ Component({
         <lg-number-field min="1" max="10" [value]="4" />
         <lg-listbox label="Days" multiple [options]="languages" [value]="['German']" />
         <lg-range-slider label="Price" [value]="[20, 80]" />
+        <button type="button" [lgDisclosure]="more">More</button>
+        <lg-disclosure-panel #more>Hidden details</lg-disclosure-panel>
       </div>
     </main>
   `,
