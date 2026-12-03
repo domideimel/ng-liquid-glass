@@ -5,7 +5,8 @@ import { LgButton } from '@domideimel/ng-liquid-glass/button';
 /**
  * "Password 2 removed. Undo", shown in place of something that was just deleted. It has no timeout
  * (WCAG 2.2.3 No Timing) and moves focus to its Undo button, which screen readers announce together with
- * the message. Remove it when the user moves on, e.g. on the next deletion or when the list is saved.
+ * the message. It doesn't when it hydrates server-rendered markup: that's a page load, not a deletion, and the
+ * user may already be typing elsewhere. Remove it when the user moves on, e.g. on the next deletion or when the list is saved.
  * For a deletion without a place to show this, use a toast with an action instead.
  *
  * @example
@@ -37,6 +38,8 @@ export class LgInlineUndo {
   readonly undo = output();
 
   constructor() {
+    // Created on the client, the host is still empty here; when it hydrates, it holds the server's markup.
+    if (this.host.hasChildNodes()) return;
     afterNextRender(() => {
       this.focus();
     });
